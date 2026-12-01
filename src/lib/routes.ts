@@ -1,7 +1,15 @@
 import type { Lang } from "./copy";
 
+/**
+ * Canonical case paths — the single source of truth for the case pages. Both
+ * `src/proxy.ts` (bare-path rewrites to the DA route) and the locale switch in
+ * this module read this list, so the routing decision needs only one edit;
+ * sitemap, project link and canonical still need manual updates.
+ */
+export const CASE_PATHS: readonly string[] = ["/case/stride", "/case/pipeline"];
+
 /** Pages below the locale root that exist in both locales. */
-const LOCALIZED_PATHS = new Set(["/case/stride", "/case/pipeline"]);
+const LOCALIZED_PATHS = new Set(CASE_PATHS);
 
 /** True on the only routes that contain the portfolio's anchor sections. */
 export function isHomePath(pathname: string): boolean {

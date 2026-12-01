@@ -1,14 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { CASE_PATHS } from "@/lib/routes";
 
 /** Real, generated route below a locale segment. The OG image is a route
  *  handler, not a page, and its URL carries a Next-generated id and cache
  *  hash (`/da/opengraph-image/og?...`), so allow the whole subtree through. */
 const LOCALE_ASSET_ROUTE = /^\/(?:da|en)\/opengraph-image(?:\/|$)/;
-
-/** Case pages whose canonical route has no locale segment. DA is also served
- *  from the bare path (mirroring how `/` serves `/da`), with `/da/...` and
- *  `/en/...` passing through as the prerendered routes. */
-const CASE_PATHS = new Set(["/case/stride", "/case/pipeline"]);
 
 /**
  * Root URL: the root is the shared, indexed address — `https://benjaminschou.dk`
@@ -17,8 +13,8 @@ const CASE_PATHS = new Set(["/case/stride", "/case/pipeline"]);
  * `/da` and change the canonical URL; an internal rewrite serves the prerendered
  * Danish route (`/da`) while the browser keeps the bare root the user asked for.
  *
- * The Danish case pages have the same bare-URL treatment: each bare path
- * (`/case/stride`, `/case/pipeline`) rewrites to its prerendered `/da` route,
+ * The Danish case pages have the same bare-URL treatment: each bare path in
+ * `CASE_PATHS` rewrites to its prerendered `/da` route,
  * while the `/da/...` and `/en/...` variants pass through unchanged.
  *
  * Unmatched URLs: because the root layout lives under `[locale]`, Next's built-in
@@ -38,12 +34,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (CASE_PATHS.has(pathname)) {
+  if (CASE_PATHS.includes(pathname)) {
     return NextResponse.rewrite(new URL(`/da${pathname}`, request.url));
   }
 
   const localizedCase = pathname.replace(/^\/(?:da|en)(?=\/|$)/, "");
-  if (CASE_PATHS.has(localizedCase)) {
+  if (CASE_PATHS.includes(localizedCase)) {
     return NextResponse.next();
   }
 
