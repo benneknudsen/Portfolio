@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CASE_PATHS } from "@/lib/routes";
 
 const BASE_URL = "https://benjaminschou.dk";
 
@@ -14,15 +15,29 @@ const languages = {
   en: `${BASE_URL}/en`,
 };
 
-const caseLanguages = {
-  da: `${BASE_URL}/case/stride`,
-  en: `${BASE_URL}/en/case/stride`,
-};
+const caseEntries: MetadataRoute.Sitemap = CASE_PATHS.flatMap((path) => {
+  const caseLanguages = {
+    da: `${BASE_URL}${path}`,
+    en: `${BASE_URL}/en${path}`,
+  };
 
-const casePipelineLanguages = {
-  da: `${BASE_URL}/case/pipeline`,
-  en: `${BASE_URL}/en/case/pipeline`,
-};
+  return [
+    {
+      url: caseLanguages.da,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "yearly",
+      priority: 0.6,
+      alternates: { languages: caseLanguages },
+    },
+    {
+      url: caseLanguages.en,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "yearly",
+      priority: 0.6,
+      alternates: { languages: caseLanguages },
+    },
+  ];
+});
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -40,33 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       alternates: { languages },
     },
-    {
-      url: caseLanguages.da,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.6,
-      alternates: { languages: caseLanguages },
-    },
-    {
-      url: caseLanguages.en,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.6,
-      alternates: { languages: caseLanguages },
-    },
-    {
-      url: casePipelineLanguages.da,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.6,
-      alternates: { languages: casePipelineLanguages },
-    },
-    {
-      url: casePipelineLanguages.en,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.6,
-      alternates: { languages: casePipelineLanguages },
-    },
+    ...caseEntries,
   ];
 }

@@ -1,12 +1,15 @@
 import type { Lang } from "./copy";
 
-/**
- * Canonical case paths — the single source of truth for the case pages. Both
- * `src/proxy.ts` (bare-path rewrites to the DA route) and the locale switch in
- * this module read this list, so the routing decision needs only one edit;
- * sitemap, project link and canonical still need manual updates.
- */
-export const CASE_PATHS: readonly string[] = ["/case/stride", "/case/pipeline"];
+/** Canonical case paths, keyed by slug — the single source for routing, links and sitemap. */
+export const CASES = {
+  stride: "/case/stride",
+  pipeline: "/case/pipeline",
+} as const;
+
+export type CaseSlug = keyof typeof CASES;
+
+/** Every case path, for code that must iterate them (proxy, sitemap). */
+export const CASE_PATHS: readonly string[] = Object.values(CASES);
 
 /** Pages below the locale root that exist in both locales. */
 const LOCALIZED_PATHS = new Set(CASE_PATHS);
@@ -19,6 +22,11 @@ export function isHomePath(pathname: string): boolean {
 /** Locale implied by a browser pathname — `/en...` is EN, everything else DA. */
 export function localeFromPath(pathname: string): Lang {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "da";
+}
+
+/** Locale-aware href for a case page. */
+export function caseHref(slug: CaseSlug, lang: Lang): string {
+  return (lang === "en" ? "/en" : "") + CASES[slug];
 }
 
 /** Home URL for a locale. */
