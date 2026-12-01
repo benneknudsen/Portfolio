@@ -1,7 +1,7 @@
 import type { Lang } from "./copy";
 
 /** Pages below the locale root that exist in both locales. */
-const LOCALIZED_PATHS = new Set(["/case/stride"]);
+const LOCALIZED_PATHS = new Set(["/case/stride", "/case/pipeline"]);
 
 /** True on the only routes that contain the portfolio's anchor sections. */
 export function isHomePath(pathname: string): boolean {
