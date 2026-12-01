@@ -34,7 +34,8 @@ export function Projects() {
           index="03"
           id="portfolio"
           peekSrc="/portfolio-preview.webp"
-          href="https://github.com/benneknudsen/Portfolio"
+          href={lang === "en" ? "/en/case/pipeline" : "/case/pipeline"}
+          external={false}
         />
         <ProjectRow
           index="04"

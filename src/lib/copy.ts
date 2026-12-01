@@ -178,6 +178,74 @@ export const copy = {
       learning:
         "At bygge mod en regelmotor tvinger beslutningerne frem: hver regel skal kunne forsvares, og hver undtagelse skal skrives ned. Det er mere arbejde end at kalde en model, og det er derfor rådene kan forklares.",
     },
+    casePipeline: {
+      kicker: "Case — Udviklingspipelinen",
+      title: "En pipeline der kan vise sit arbejde",
+      lead: "Sådan skriver jeg produktionskode med en kodende agent: tre faste roller, en deterministisk gate og et loft på tre review-runder. Tallene på siden er målte, ikke anslåede.",
+      back: "Tilbage til projekter",
+      problemTitle: "Udgangspunktet",
+      problem:
+        "Når en agent skriver koden, flytter spørgsmålet sig fra \"læste nogen den?\" til \"hvad kan gå galt, og hvilken kontrol fanger det?\". Uden et svar på det andet spørgsmål er delegering gætværk — og en agent uden en gate rapporterer gerne succes uden at have ret.",
+      layersTitle: "Fire mekanismer",
+      layers: [
+        {
+          title: "Uafhængig reviewer på en anden model",
+          body: "Samme model fanger ikke systematisk sine egne blinde pletter. Revieweren kører på en anden model end den kodende, ser kun diffen og svarer APPROVE eller REJECT med begrundelse. Den får ikke forfatterens ræsonnement med, så den kan ikke arve det.",
+        },
+        {
+          title: "Dommeren står uden for rækkevidde",
+          body: "Brief-kontrakt, review-kontrakt og fundlog ligger i orkestreringen, ikke i det repo agenten kan skrive i. Agenten kan ikke redigere sin egen dommer.",
+        },
+        {
+          title: "Loft på tre runder",
+          body: "Runde to og tre bærer de tidligere indvendinger ordret. Er tredje runde stadig rød, stoppes opgaven og rapporteres blokeret — en fjerde runde betyder at planen er forkert, ikke at revieweren er svær at gøre tilfreds.",
+        },
+        {
+          title: "Bevis før dom",
+          body: "Test, typecheck og build kører som gate før noget committes. En REJECT er ikke en mening: den skal pege på en kommando hvis output ændrer sig efter rettelsen.",
+        },
+      ],
+      numbersTitle: "Hvad det koster, målt",
+      numbersIntro:
+        "Hver kørsel logges fra agentens eget token-regnskab og prissættes med udbyderens katalog. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 1. december 2026.",
+      numbers: [
+        {
+          title: "114 kørsler på 30 dage",
+          body: "0,82 USD i alt. Det er under prisen for en kop kaffe for en måneds agent-arbejde.",
+        },
+        {
+          title: "Revieweren er 67 % af forbruget",
+          body: "0,55 USD for 39 review-kørsler — cirka 1,4 cent pr. review. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+        },
+        {
+          title: "885 loggede kørsler siden august",
+          body: "Hver kørsel har sin egen log med model, varighed og forbrug, så en dyr eller langsom kørsel kan spores bagefter.",
+        },
+      ],
+      numbersNote:
+        "Tallene kommer fra min egen maskine og min egen pipeline. De siger hvad delegering koster i drift — ikke hvor mange fejl der undgås.",
+      limitsTitle: "Hvad jeg ikke har målt",
+      limits: [
+        {
+          title: "Reviewerens falsk-positiv-rate",
+          body: "Jeg registrerer nu en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager, kan jeg ikke sige om revieweren er pengene værd — kun at den er billig.",
+        },
+        {
+          title: "Fejlraten",
+          body: "Jeg har ikke et tal for hvor mange fejl der slipper igennem, sammenlignet med at skrive koden selv. Det kræver et korpus af ægte fejl, og det er det næste jeg bygger.",
+        },
+      ],
+      stackTitle: "Værktøjer",
+      stack: ["Hermes Agent", "OpenCode CLI", "Nous Portal", "Next.js", "TypeScript", "Vercel"],
+      learningTitle: "Hvad jeg tog med",
+      learning:
+        "Verifikation er ikke en formalitet til sidst — den er det der gør delegering forsvarligt. En agent der skal vise et resultat i stedet for at fortælle at den er færdig, er en anden slags medarbejder end en der får lov at sige \"done\".",
+      creditTitle: "Om værktøjet",
+      credit:
+        "Orkestreringen kører på Hermes Agent, open source fra Nous Research, som jeg har sat op og tunet. Jeg har ikke bygget agenten — jeg har bygget pipelinen omkring den.",
+      repoLabel: "Sidens kode på GitHub",
+      repoHref: "https://github.com/benneknudsen/Portfolio",
+    },
     projects: {
       sectionTitle: "Projekter",
       tapAgain: "Tryk igen for at åbne siden",
@@ -192,7 +260,7 @@ export const copy = {
       },
       portfolio: {
         title: "Portfolio",
-        desc: "Jeg har bygget denne side med AI som makker. En kodende model skriver koden, Hermes orkestrerer, Vercel deployer. Du kigger allerede på resultatet.",
+        desc: "Jeg har bygget denne side med AI som makker. En kodende model skriver koden, Hermes orkestrerer, Vercel deployer. Du kigger allerede på resultatet. Casen beskriver pipelinen bag.",
         facts: ["Next.js 16", "TypeScript", "Tailwind CSS", "Vercel", "AI-agenter"],
         marquee:
           "AI-drevet · Design handoff · OpenCode · Hermes Agent · Vercel",
@@ -478,6 +546,74 @@ export const copy = {
       learning:
         "Building against a rules engine forces the decisions into the open: every rule has to be defensible and every exception has to be written down. It is more work than calling a model, and it is why the advice can be explained.",
     },
+    casePipeline: {
+      kicker: "Case — The build pipeline",
+      title: "A pipeline that can show its work",
+      lead: "This is how I write production code with a coding agent: three fixed roles, a deterministic gate, and a hard limit of three review rounds. The numbers on this page are measured, not estimated.",
+      back: "Back to projects",
+      problemTitle: "The starting point",
+      problem:
+        "When an agent writes the code, the question moves from \"did anyone read it?\" to \"what can go wrong, and which check catches that?\". Without an answer to the second question, delegation is guesswork — and an agent without a gate will happily report success without being right.",
+      layersTitle: "Four mechanisms",
+      layers: [
+        {
+          title: "An independent reviewer on a different model",
+          body: "The same model does not systematically catch its own blind spots. The reviewer runs on a different model than the coder, sees only the diff, and answers APPROVE or REJECT with a reason. It never gets the author's reasoning, so it cannot inherit it.",
+        },
+        {
+          title: "The judge sits out of reach",
+          body: "The brief contract, the review contract and the findings log live in the orchestration, not in the repository the agent can write to. The agent cannot edit its own judge.",
+        },
+        {
+          title: "A three-round limit",
+          body: "Rounds two and three carry the earlier objections verbatim. If round three is still red, the task stops and is reported blocked — a fourth round means the plan is wrong, not that the reviewer is hard to please.",
+        },
+        {
+          title: "Proof before verdict",
+          body: "Tests, typecheck and build run as a gate before anything is committed. A REJECT is not an opinion: it has to point at a command whose output changes after the fix.",
+        },
+      ],
+      numbersTitle: "What it costs, measured",
+      numbersIntro:
+        "Every run is logged from the agent's own token accounting and priced against the provider's catalogue. These are not estimates — they can be checked line by line. Measured 1 December 2026.",
+      numbers: [
+        {
+          title: "114 runs in 30 days",
+          body: "0.82 USD in total. Less than the price of a coffee for a month of agent work.",
+        },
+        {
+          title: "The reviewer is 67 % of the spend",
+          body: "0.55 USD for 39 review runs — about 1.4 cents per review. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+        },
+        {
+          title: "885 logged runs since August",
+          body: "Every run keeps its own log with model, duration and spend, so an expensive or slow run can be traced afterwards.",
+        },
+      ],
+      numbersNote:
+        "The numbers come from my own machine and my own pipeline. They say what delegation costs to run — not how many defects it prevents.",
+      limitsTitle: "What I have not measured",
+      limits: [
+        {
+          title: "The reviewer's false-positive rate",
+          body: "I now record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases, I cannot say whether the reviewer is worth the money — only that it is cheap.",
+        },
+        {
+          title: "The defect rate",
+          body: "I have no number for how many defects slip through compared with writing the code myself. That needs a corpus of real defects, and it is the next thing I am building.",
+        },
+      ],
+      stackTitle: "Tools",
+      stack: ["Hermes Agent", "OpenCode CLI", "Nous Portal", "Next.js", "TypeScript", "Vercel"],
+      learningTitle: "What I took away",
+      learning:
+        "Verification is not a formality at the end — it is what makes delegation defensible. An agent that has to show a result instead of reporting that it is done is a different kind of colleague from one that is allowed to say \"done\".",
+      creditTitle: "About the tooling",
+      credit:
+        "The orchestration runs on Hermes Agent, open source from Nous Research, which I set up and tuned. I did not build the agent — I built the pipeline around it.",
+      repoLabel: "The code for this site on GitHub",
+      repoHref: "https://github.com/benneknudsen/Portfolio",
+    },
     projects: {
       sectionTitle: "Projects",
       tapAgain: "Tap again to visit",
@@ -492,7 +628,7 @@ export const copy = {
       },
       portfolio: {
         title: "Portfolio",
-        desc: "I built this site with AI as my coding partner. A coding model writes the code, Hermes orchestrates, Vercel deploys. You're already looking at the result.",
+        desc: "I built this site with AI as my coding partner. A coding model writes the code, Hermes orchestrates, Vercel deploys. You're already looking at the result. The case describes the pipeline behind it.",
         facts: ["Next.js 16", "TypeScript", "Tailwind CSS", "Vercel", "AI agents"],
         marquee:
           "AI-driven · Design handoff · OpenCode · Hermes Agent · Vercel",
