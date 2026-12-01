@@ -215,7 +215,7 @@ export const copy = {
         },
         {
           title: "Revieweren er 67 % af forbruget",
-          body: "0,55 USD for 39 review-kørsler — cirka 1,4 cent pr. review. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+          body: "0,55 USD for 39 review-kørsler — cirka 1,4 US-cent pr. review. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
         },
         {
           title: "885 loggede kørsler siden august",
@@ -583,7 +583,7 @@ export const copy = {
         },
         {
           title: "The reviewer is 67 % of the spend",
-          body: "0.55 USD for 39 review runs — about 1.4 cents per review. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+          body: "0.55 USD for 39 review runs — about 1.4 US cents per review. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
         },
         {
           title: "885 logged runs since August",
