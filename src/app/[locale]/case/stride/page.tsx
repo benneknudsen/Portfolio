@@ -3,16 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/reveal";
 import { copy, LOCALES, type Lang } from "@/lib/copy";
+import { CASES } from "@/lib/routes";
 
 const SITE_URL = "https://benjaminschou.dk";
-const CASE_PATH = "/case/stride";
 
 function isLang(value: string): value is Lang {
   return (LOCALES as readonly string[]).includes(value);
 }
 
 function caseUrl(lang: Lang): string {
-  return lang === "en" ? `${SITE_URL}/en${CASE_PATH}` : `${SITE_URL}${CASE_PATH}`;
+  return lang === "en" ? `${SITE_URL}/en${CASES.stride}` : `${SITE_URL}${CASES.stride}`;
 }
 
 // Both locales are prerendered at build time; any other value 404s.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/i18n";
+import { caseHref } from "@/lib/routes";
 import { WordReveal } from "@/components/reveal";
 import { ProjectRow } from "@/components/project-row";
 
@@ -21,7 +22,7 @@ export function Projects() {
           index="01"
           id="stride"
           peekSrc="/stride-preview.webp"
-          href={lang === "en" ? "/en/case/stride" : "/case/stride"}
+          href={caseHref("stride", lang)}
           external={false}
         />
         <ProjectRow
@@ -34,7 +35,7 @@ export function Projects() {
           index="03"
           id="portfolio"
           peekSrc="/portfolio-preview.webp"
-          href={lang === "en" ? "/en/case/pipeline" : "/case/pipeline"}
+          href={caseHref("pipeline", lang)}
           external={false}
         />
         <ProjectRow
