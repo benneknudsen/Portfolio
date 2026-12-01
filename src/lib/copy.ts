@@ -207,18 +207,18 @@ export const copy = {
       ],
       numbersTitle: "Hvad det koster, målt",
       numbersIntro:
-        "Hver kørsel logges fra agentens eget token-regnskab og prissættes med udbyderens katalog. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 1. december 2026.",
+        "Hver kørsel logges fra agentens eget token-regnskab og prissættes med udbyderens katalog. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 1. december 2026, kl. 14.32, som et 30-dages vindue.",
       numbers: [
         {
-          title: "114 kørsler på 30 dage",
-          body: "0,82 USD i alt. Det er under prisen for en kop kaffe for en måneds agent-arbejde.",
+          title: "143 kørsler på 30 dage",
+          body: "1,63 USD i alt. Det er under prisen for en kop kaffe for en måneds agent-arbejde.",
         },
         {
-          title: "Revieweren er 67 % af forbruget",
-          body: "0,55 USD for 39 review-kørsler — cirka 1,4 US-cent pr. review. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+          title: "Revieweren er 81 % af forbruget",
+          body: "1,33 USD for 49 kørsler med QA-modellen — cirka 2,7 US-cent pr. kørsel. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
         },
         {
-          title: "885 loggede kørsler siden august",
+          title: "910 logfiler siden august",
           body: "Hver kørsel har sin egen log med model, varighed og forbrug, så en dyr eller langsom kørsel kan spores bagefter.",
         },
       ],
@@ -575,18 +575,18 @@ export const copy = {
       ],
       numbersTitle: "What it costs, measured",
       numbersIntro:
-        "Every run is logged from the agent's own token accounting and priced against the provider's catalogue. These are not estimates — they can be checked line by line. Measured 1 December 2026.",
+        "Every run is logged from the agent's own token accounting and priced against the provider's catalogue. These are not estimates — they can be checked line by line. Measured 1 December 2026, 14:32 CET, as a 30-day window.",
       numbers: [
         {
-          title: "114 runs in 30 days",
-          body: "0.82 USD in total. Less than the price of a coffee for a month of agent work.",
+          title: "143 runs in 30 days",
+          body: "1.63 USD in total. Less than the price of a coffee for a month of agent work.",
         },
         {
-          title: "The reviewer is 67 % of the spend",
-          body: "0.55 USD for 39 review runs — about 1.4 US cents per review. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+          title: "The reviewer is 81 % of the spend",
+          body: "1.33 USD for 49 runs on the QA model — about 2.7 US cents per run. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
         },
         {
-          title: "885 logged runs since August",
+          title: "910 log files since August",
           body: "Every run keeps its own log with model, duration and spend, so an expensive or slow run can be traced afterwards.",
         },
       ],
