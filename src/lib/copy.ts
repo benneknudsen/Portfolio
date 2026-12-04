@@ -278,12 +278,12 @@ export const copy = {
       },
       futSquadLab: {
         title: "Fut Squad Lab",
-        desc: "Et værktøj jeg byggede til mig selv for at spare tid, når jeg spiller FIFA. Det løser Squad Building Challenges ud fra det lager, jeg allerede har i klubben — én challenge ad gangen, og det sender intet selv. Alt kører lokalt i browseren, og koden er åben under MIT.",
+        desc: "Et værktøj jeg byggede til mig selv for at spare tid, når jeg spillede FIFA. Det var tænkt til at løse Squad Building Challenges ud fra det lager, jeg allerede havde i klubben — én challenge ad gangen, uden at sende noget selv. Det blev aldrig færdigt og vedligeholdes ikke længere, efter jeg stoppede med EA SPORTS FC Ultimate Team. Koden er stadig åben under MIT.",
         facts: ["JavaScript", "Chrome Extension", "MIT", "Vitest"],
         marquee:
           "SBC-solver · Eget klub-lager · Ingen backend · Kører offline · MIT",
-        peekLabel: "Fut Squad Lab — SBC-solver til FIFA",
-        status: "alpha",
+        peekLabel: "Fut Squad Lab — SBC-solver til FIFA (arkiveret)",
+        status: "arkiveret",
       },
       stravaDigest: {
         title: "strava-digest",
@@ -646,12 +646,12 @@ export const copy = {
       },
       futSquadLab: {
         title: "Fut Squad Lab",
-        desc: "A tool I built for myself to save time when I play FIFA. It solves Squad Building Challenges from the club I already have — one challenge at a time, and it never submits anything on its own. Everything runs locally in the browser, and the code is open under MIT.",
+        desc: "A tool I built for myself to save time when I played FIFA. It was meant to solve Squad Building Challenges from the club I already had — one challenge at a time, without submitting anything on its own. It was never finished and is no longer maintained, after I stopped playing EA SPORTS FC Ultimate Team. The code stays open under MIT.",
         facts: ["JavaScript", "Chrome Extension", "MIT", "Vitest"],
         marquee:
           "SBC solver · Your own club · No backend · Runs offline · MIT",
-        peekLabel: "Fut Squad Lab — SBC solver for FIFA",
-        status: "alpha",
+        peekLabel: "Fut Squad Lab — SBC solver for FIFA (archived)",
+        status: "archived",
       },
       stravaDigest: {
         title: "strava-digest",
