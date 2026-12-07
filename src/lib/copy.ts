@@ -258,6 +258,15 @@ export const copy = {
         peekLabel: "Stride — regelbaseret løbetræner",
         status: "live",
       },
+      theatreOfScreams: {
+        title: "Theatre of Screams",
+        desc: "Et redaktionelt data-dashboard der behandler Manchester Uniteds katastrofale 2026/27-sæson som en forensisk kriseundersøgelse: live Premier League-data fra PulseLive, 10.000 Poisson-simuleringer og SVG-grafik bygget uden et chart-bibliotek. Siden opdaterer sig selv efter hver matchdag via QStash.",
+        facts: ["Next.js 16", "TypeScript", "PulseLive", "SVG", "QStash"],
+        marquee:
+          "Krisearkiv · Live PL-data · Poisson-simulering · SVG-grafik · QStash-refresh",
+        peekLabel: "Theatre of Screams — Uniteds krisearkiv",
+        status: "live",
+      },
       portfolio: {
         title: "Portfolio",
         desc: "Jeg har bygget denne side med AI som makker. En kodende model skriver koden, Hermes orkestrerer, Vercel deployer. Du kigger allerede på resultatet. Casen beskriver pipelinen bag.",
@@ -624,6 +633,15 @@ export const copy = {
         marquee:
           "Rules engine · Typed blocks · Strava sync · Recharts · Drizzle ORM",
         peekLabel: "Stride — rule-based running coach",
+        status: "live",
+      },
+      theatreOfScreams: {
+        title: "Theatre of Screams",
+        desc: "An editorial data dashboard that treats Manchester United's 2026/27 season as a forensic crisis investigation: live Premier League data from PulseLive, 10,000 Poisson simulations and SVG charts built without a charting library. The site refreshes itself after every matchday via QStash.",
+        facts: ["Next.js 16", "TypeScript", "PulseLive", "SVG", "QStash"],
+        marquee:
+          "Crisis archive · Live PL data · Poisson sims · SVG charts · QStash refresh",
+        peekLabel: "Theatre of Screams — United's crisis archive",
         status: "live",
       },
       portfolio: {
