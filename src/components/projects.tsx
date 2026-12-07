@@ -29,7 +29,8 @@ export function Projects() {
           index="02"
           id="theatreOfScreams"
           peekSrc="/theatre-of-screams-preview.webp"
-          href="https://theatreofscreams.live"
+          href={caseHref("theatre", lang)}
+          external={false}
         />
         <ProjectRow
           index="03"

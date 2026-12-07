@@ -178,6 +178,96 @@ export const copy = {
       learning:
         "At bygge mod en regelmotor tvinger beslutningerne frem: hver regel skal kunne forsvares, og hver undtagelse skal skrives ned. Det er mere arbejde end at kalde en model, og det er derfor rådene kan forklares.",
     },
+    caseTheatre: {
+      kicker: "Case — Theatre of Screams",
+      title: "Theatre of Screams",
+      lead: "Et krise-arkiv der behandler Manchester Uniteds 2026/27-sæson som en forensisk undersøgelse, og som opdaterer sig selv når fodbolden gør det.",
+      back: "Tilbage til projekter",
+      live: "Se Theatre of Screams live",
+      liveUrl: "https://theatreofscreams.live",
+      problemTitle: "Problemet",
+      problem:
+        "Manchester Uniteds 2026/27-sæson er så dårlig, at den er blevet underholdning. Jeg ville have ét sted hvor krængeriet står på papir og opdaterer sig selv: nedrykningssandsynligheden, regnskabets tab, tabellen og truppens mindst præsterende spillere. Det fikse svære var, at tallene kun kan ændre sig i to øjeblikke, siden alligevel aldrig må vise forældede tal, og alt skal bygge på officielle data uden budget. Selve layoutet var låst som et OpenDesign-handoff i repoet, før første kodelinje.",
+      constraintsTitle: "Betingelserne",
+      constraints: [
+        {
+          title: "Officielle data, nul budget",
+          body: "Kilden er Premier Leagues eget PulseLive-feed: stilling, kampprogram og trup, valideret med zod ved grænsen. Der er ingen betalt sports-API bag siden, og feedet kan lagge nogle minutter efter full time, så alt der bygger på det må tåle at blive ventet på.",
+        },
+        {
+          title: "Tallet må aldrig lyve",
+          body: "De publicerede tal ændrer sig reelt kun når Uniteds kamp slutter, og når rundens sidste kamp slutter. En kriseside med gårsdagens tal ødelægger pointen, men en poller der kører hele dagen er en omvej for et problem, kampprogrammet allerede besvarer.",
+        },
+        {
+          title: "Galgenhumoren er beregnet",
+          body: "Alle de absurde påstande på siden er genereret fra de samme data som layoutet læser, og nedrykningsmodellen er reproduserbar fra en publiceret seed. En dårlig uge flytter grafer og sprog sammen, uden at nogen håndskriver en joke.",
+        },
+      ],
+      decisionsTitle: "Beslutningerne",
+      decisions: [
+        {
+          title: "Én planlagt levering i stedet for en poller",
+          body: "Første version pollede hvert 20. minut. Den er erstattet af et regelscript, der udleder det næste øjeblik tal kan ændre sig fra kampprogrammet og planlægger én enkelt QStash-levering til det tidspunkt. En daglig GitHub Actions-watchdog reparerer en besked, der dropper.",
+        },
+        {
+          title: "Egen model i stedet for andres tal",
+          body: "Siden kører sin egen model: 10.000 Poisson-simulerede sæsoner med en publiceret seed, reproducerbar med npm run simulate. Opta og Sky Sports' supercomputere nævnes som reference på siden, ikke kopieret ind. Alternativet var at gætte på andres odds eller bede en model om et tal.",
+        },
+        {
+          title: "SVG i stedet for et chart-bibliotek",
+          body: "Nedrykningsgaugen, uret uden sejr, overlevelseskurven og regnskabet er håndbyggede SVG'er uden recharts eller d3. Det er mere kode, men redaktionelle grafer kræver kontrol over typografi og detaljer, som et bibliotek ikke giver.",
+        },
+      ],
+      decisionsLink: {
+        label: "Simuleringsscriptet",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/scripts/simulate-season.mjs",
+      },
+      dataTitle: "Hvordan tallene holder sig aktuelle",
+      dataIntro: "Siden er statisk mellem hver matchdag. Opdateringen er en kæde af tre led.",
+      data: [
+        {
+          title: "Næste skiftetidspunkt udledes af kampprogrammet",
+          body: "refresh-schedule.mjs er et rent regelscript uden ur: full time plus 130 minutters buffer, en runde er én sammenhængende blok af kickoffs, og QStash kan som maksimum planlægge seks dage frem. Kaldere passerer tiden selv, så reglerne er testbare.",
+        },
+        {
+          title: "Leveringen udløser en gated rebuild",
+          body: "QStash rammer /api/dispatch-refresh med en secret, som validerer payloaden med zod og udløser et repository_dispatch til GitHub. Workflowet henter PulseLive-feedet, kører npm run simulate, tager check-gaten og committer kun når et tal er flyttet: det er committet, der deployer siden.",
+        },
+        {
+          title: "Watchdog som sikkerhedsnet",
+          body: "En GitHub Actions-workflow kører dagligt kl. 06 UTC og reparerer en besked, der dropper. Scheduled workflows kører kun på default branch, så automatikken aktiveres først ved merge, og den første automatiske matchday-opdatering blev en ægte test.",
+        },
+      ],
+      dataNote:
+        "Kæden har en pris: dropper en besked uden reparation, står siden med forældede tal til kl. 06. Det er en bevidst afvejning mod en poller, der kører hele dagen for at være opdateret tre minutter før.",
+      dataLink: {
+        label: "Planlægningsreglerne",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/scripts/lib/refresh-schedule.mjs",
+      },
+      testTitle: "Teststrategien",
+      testIntro: "Logikken er skilt fra UI'et, så det interessante kan testes som enheder.",
+      testLayers: [
+        {
+          title: "node --test over ren logik",
+          body: "Tabellen, trupindekset, sæson-fakta, fact-tokens og modelteksterne er rene moduler, testet direkte på TypeScript med node --test. Reglerne for matchday-opdateringen har deres egen suite uden ur: kalderen giver tidspunktet, så outputtet er deterministisk.",
+        },
+        {
+          title: "check-gaten",
+          body: "npm run check er tsc --noEmit, eslint, syv test-suiter og en Turbopack-build i én kommando. Ingen af dem merge'r uden en grøn kørsel.",
+        },
+      ],
+      testNotTested:
+        "Ingen testsimulering af fodboldens udfald og ingen e2e gennem browseren: matchday-tilstandene verificeres manuelt efter hver runde, og temasiderne er en visuel vurdering, som en assertion ikke fanger.",
+      testLink: {
+        label: "Testscriptsene i package.json",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/package.json",
+      },
+      stackTitle: "Stack",
+      stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "PulseLive", "Zod", "QStash", "GitHub Actions", "Vercel"],
+      learningTitle: "Hvad jeg tog med mig",
+      learning:
+        "Event-drevet opdatering er billigere at køre og sværere at bygge: en poller er én cron-linje, den planlagte levering er et regelscript, en leveringsplan og et sikkerhedsnet. Prisen er værd, fordi projektet har en udløbsdato: når sæsonen slutter, fryser siden til et arkiv, og den slags projekt betaler ikke for polling i 365 dage.",
+    },
     casePipeline: {
       kicker: "Case — Udviklingspipelinen",
       title: "En pipeline der kan vise sit arbejde",
@@ -554,6 +644,96 @@ export const copy = {
       learningTitle: "What I took away",
       learning:
         "Building against a rules engine forces the decisions into the open: every rule has to be defensible and every exception has to be written down. It is more work than calling a model, and it is why the advice can be explained.",
+    },
+    caseTheatre: {
+      kicker: "Case — Theatre of Screams",
+      title: "Theatre of Screams",
+      lead: "A crisis archive that treats Manchester United's 2026/27 season as a forensic investigation, and updates itself when the football does.",
+      back: "Back to projects",
+      live: "See Theatre of Screams live",
+      liveUrl: "https://theatreofscreams.live",
+      problemTitle: "The problem",
+      problem:
+        "Manchester United's 2026/27 season has become entertainment. I wanted one place where the humiliation is on paper and updates itself: the relegation probability, the financial damage, the table and the squad's least effective players. What made it hard: the numbers can only change at two moments, the page must never show stale ones, and everything runs on official data with no budget. The design was locked as an OpenDesign handoff in the repo before the first line of code.",
+      constraintsTitle: "The constraints",
+      constraints: [
+        {
+          title: "Official data, no budget",
+          body: "The source is the Premier League's own PulseLive feed: table, fixtures and squad, validated with zod at the boundary. No paid sports API sits behind the site, and the feed can lag a few minutes after full time, so anything built on it has to tolerate waiting.",
+        },
+        {
+          title: "The number must never lie",
+          body: "The published numbers really change only when United's match ends and when the round's last match ends. A crisis page with yesterday's numbers kills the joke, but a poller that runs all day is a detour around a question the fixture list already answers.",
+        },
+        {
+          title: "The gallows humour is computed",
+          body: "Every absurd claim on the page is generated from the same data the layout reads, and the relegation model is reproducible from a published seed. A bad week moves the graphs and the wording together, with nobody hand-writing a joke.",
+        },
+      ],
+      decisionsTitle: "The decisions",
+      decisions: [
+        {
+          title: "One scheduled delivery instead of a poller",
+          body: "The first version polled every 20 minutes. A rules script replaced it: it derives the next moment the numbers can change from the fixture list and schedules a single QStash delivery to that moment. A daily GitHub Actions watchdog repairs a message that drops.",
+        },
+        {
+          title: "A model of our own instead of someone else's numbers",
+          body: "The site runs its own model: 10,000 Poisson-simulated seasons from a published seed, reproducible with npm run simulate. Opta's and Sky Sports' supercomputers are cited on the page as a reference, not copied in. The alternative was guessing at other people's odds or asking a model for a number.",
+        },
+        {
+          title: "SVG instead of a charting library",
+          body: "The relegation gauge, the winless clock, the survival curve and the ledger are hand-built SVGs with no recharts or d3. It is more code, but editorial charts need control over typography and detail that a library does not give.",
+        },
+      ],
+      decisionsLink: {
+        label: "The simulation script",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/scripts/simulate-season.mjs",
+      },
+      dataTitle: "How the numbers stay current",
+      dataIntro: "The page is static between matchdays. The refresh is a chain of three links.",
+      data: [
+        {
+          title: "The next change moment is derived from the fixture list",
+          body: "refresh-schedule.mjs is a pure rules module with no clock: full time plus a 130-minute buffer, a round is one contiguous block of kickoffs, and QStash can schedule at most six days out. Callers pass the time themselves, so the rules are testable.",
+        },
+        {
+          title: "The delivery triggers a gated rebuild",
+          body: "QStash hits /api/dispatch-refresh with a secret, which validates the payload with zod and fires a repository_dispatch to GitHub. The workflow pulls the PulseLive feed, runs npm run simulate, takes the check gate and commits only when a number moved: that commit is what deploys the page.",
+        },
+        {
+          title: "A watchdog as the safety net",
+          body: "A GitHub Actions workflow runs daily at 06 UTC and repairs a message that drops. Scheduled workflows only run on the default branch, so the automation armed at merge, and the first automatic matchday refresh became a real test.",
+        },
+      ],
+      dataNote:
+        "The chain has a price: if a message drops unrepaired, the page carries stale numbers until 06:00. That is a deliberate trade against a poller that runs all day to be current three minutes sooner.",
+      dataLink: {
+        label: "The scheduling rules",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/scripts/lib/refresh-schedule.mjs",
+      },
+      testTitle: "The test strategy",
+      testIntro: "The logic is separated from the UI, so the interesting parts test as units.",
+      testLayers: [
+        {
+          title: "node --test over pure logic",
+          body: "The league table, the squad index, season facts, fact tokens and model copy are pure modules, tested directly on TypeScript with node --test. The matchday-refresh rules have their own clock-free suite: the caller supplies the time, so output is deterministic.",
+        },
+        {
+          title: "The check gate",
+          body: "npm run check is tsc --noEmit, eslint, seven test suites and a Turbopack build in one command. Nothing merges without a green run.",
+        },
+      ],
+      testNotTested:
+        "No simulation of football's outcomes and no browser e2e: the matchday states are verified manually after each round, and the theme surfaces are a visual judgement an assertion cannot make.",
+      testLink: {
+        label: "The test scripts in package.json",
+        href: "https://github.com/benneknudsen/theatre-of-screams/blob/main/package.json",
+      },
+      stackTitle: "Stack",
+      stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "PulseLive", "Zod", "QStash", "GitHub Actions", "Vercel"],
+      learningTitle: "What I took away",
+      learning:
+        "Event-driven refresh is cheaper to run and harder to build: a poller is one cron line, the scheduled delivery is a rules module, a delivery schedule and a safety net. The price is worth it because the project has an expiry date: when the season ends, the page freezes into an archive, and that kind of project does not pay for polling for 365 days.",
     },
     casePipeline: {
       kicker: "Case — The build pipeline",

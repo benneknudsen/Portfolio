@@ -8,7 +8,7 @@ const BASE_URL = "https://benjaminschou.dk";
  * experience change — never derive it from the build clock, or every deploy
  * tells search engines the pages changed.
  */
-const LAST_MODIFIED = new Date("2026-12-01");
+const LAST_MODIFIED = new Date("2026-12-07");
 
 const languages = {
   da: `${BASE_URL}/`,

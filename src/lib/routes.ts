@@ -3,6 +3,7 @@ import type { Lang } from "./copy";
 /** Canonical case paths, keyed by slug — the single source for routing, links and sitemap. */
 export const CASES = {
   stride: "/case/stride",
+  theatre: "/case/theatre",
   pipeline: "/case/pipeline",
 } as const;
 
