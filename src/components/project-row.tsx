@@ -14,6 +14,7 @@ import { Reveal } from "@/components/reveal";
 /** Keys of `t.projects` that hold an actual project (not the section title). */
 type ProjectId =
   | "stride"
+  | "theatreOfScreams"
   | "portfolio"
   | "flagvagten"
   | "futSquadLab"

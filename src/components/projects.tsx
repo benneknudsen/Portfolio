@@ -7,9 +7,9 @@ import { ProjectRow } from "@/components/project-row";
 
 /**
  * Projects section — the section heading (word-reveal, A2) above the list of
- * ProjectRows. Five rows: Stride, Fut Squad Lab, Portfolio, Flagvagten,
- * strava-digest. `margin-top: var(--section-gap)` spaces it from the hero
- * (convention #3: section spacing is margin, not padding).
+ * ProjectRows. Six rows: Stride, Theatre of Screams, Fut Squad Lab, Portfolio,
+ * Flagvagten, strava-digest. `margin-top: var(--section-gap)` spaces it from
+ * the hero (convention #3: section spacing is margin, not padding).
  */
 export function Projects() {
   const { t, lang } = useLang();
@@ -27,25 +27,31 @@ export function Projects() {
         />
         <ProjectRow
           index="02"
+          id="theatreOfScreams"
+          peekSrc="/theatre-of-screams-preview.webp"
+          href="https://theatreofscreams.live"
+        />
+        <ProjectRow
+          index="03"
           id="futSquadLab"
           peekSrc="/fut-squad-lab-preview.webp"
           href="https://github.com/benneknudsen/fut-squad-lab"
         />
         <ProjectRow
-          index="03"
+          index="04"
           id="portfolio"
           peekSrc="/portfolio-preview.webp"
           href={caseHref("pipeline", lang)}
           external={false}
         />
         <ProjectRow
-          index="04"
+          index="05"
           id="flagvagten"
           peekSrc="/flagvagten-preview.webp"
           href="https://github.com/benneknudsen/flagvagten"
         />
         <ProjectRow
-          index="05"
+          index="06"
           id="stravaDigest"
           peekSrc="/strava-digest-preview.webp"
           href="https://github.com/benneknudsen/strava-digest"
