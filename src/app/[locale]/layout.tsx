@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import { Providers } from "../providers";
@@ -160,6 +161,7 @@ export default async function RootLayout({
           <Nav />
           {children}
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
