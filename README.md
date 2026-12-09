@@ -12,7 +12,7 @@ Personal portfolio site — built and maintained with AI as my coding partner.
 
 ## How I work
 
-I use [Hermes Agent](https://hermes-agent.nousresearch.com/) (Nous Research) as my orchestrator, running 24/7 on a Mac Mini M4 via Telegram. Claude Code writes the code in isolated sessions, and Hermes handles everything from issue to deploy.
+I use [Hermes Agent](https://hermes-agent.nousresearch.com/) (Nous Research) as my orchestrator, running 24/7 on a Mac Mini M4 via Telegram. OpenCode CLI writes the code in isolated sessions, and Hermes handles everything from issue to deploy.
 
 The design was delivered as a handoff folder with tokens, components, and copy — I didn't design it in Figma, I built it from a spec.
 
@@ -32,4 +32,4 @@ All user-facing copy lives in `src/lib/copy.ts` (DA + EN); `src/lib/i18n.ts` is 
 
 ## License
 
-Private — © 2026 Benjamin Schou Knudsen
+© 2026 Benjamin Schou Knudsen. All rights reserved.

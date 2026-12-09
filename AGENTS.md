@@ -21,6 +21,13 @@ npm run typecheck  # TypeScript (must pass)
 
 **Quality gate:** `build`, `lint`, and `typecheck` must all be green before every commit.
 
+## PR-port (the gate that actually runs)
+
+Merges go through `~/.hermes/bin/pr_merge.sh` (config: `~/.hermes/state/pr_gate.json`). The portfolio port verifies the pushed commit in a clean worktree with:
+`npm ci` → `npm run build` → `npm run lint` → `npm run typecheck`, plus a route smoke test (`next start` on port 3217; `/`, `/en`, `/da` must return 200) and a colour invariant (no hex literals in `src/**/*.ts(x)` — colours come from the tokens in `globals.css`).
+
+Never push `main`; commit with the GitHub noreply identity.
+
 ## Design System
 
 Design tokens are CSS custom properties in `src/app/globals.css` (light default, dark via `<html data-theme="dark">`). Tailwind config in `tailwind.config.ts` mirrors the same values.
@@ -75,7 +82,7 @@ public/
 
 ## Animationer (A1–A18)
 
-A1–A16: se `design_handoff_portfolio/README.md` §6.
+A1–A16: se `design_handoff_portfolio/README.md` §6 (lokal mappe, ikke i repoet).
 
 A17 (Burger → X): streg 1 `translateY(5.5px) rotate(45deg)`, streg 2 `opacity: 0`, streg 3 `translateY(-5.5px) rotate(-45deg)`, `.4s cubic-bezier(.2,.8,.2,1)`. Kun < 820px.
 
