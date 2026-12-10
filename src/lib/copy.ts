@@ -35,7 +35,7 @@ export const copy = {
       metaLoc: "Silkeborg, Danmark",
       pLead: "Hej, jeg er Benjamin.",
       pRest:
-        " Frontend-udvikler med baggrund som multimediedesigner. Jeg bygger visuelle produkter i React og TypeScript, med AI-agenter som udviklingspartnere.",
+        " Frontend-udvikler med multimediedesigner i rygmarven. Jeg bygger skarpe, visuelle produkter i React og TypeScript — og jeg kører min egen agent-drevne pipeline: en kodende model skriver koden, Hermes orkestrerer, og jeg bestemmer. Denne side er et af resultaterne.",
       btnWrite: "Skriv til mig",
       btnCopy: "Kopiér e-mail",
       copied: "Kopieret ✓",
@@ -521,21 +521,28 @@ export const copy = {
           pills: ["mem0", "vector-søgning", "profil pr. kontekst"],
         },
         {
-          label: "#2 Deleger",
+          label: "#2 Planlæg",
+          title: "Intet starter som kode",
+          paragraph:
+            "Alt arbejde starter som et issue med konkrete krav — ikke som en prompt. Kravene, acceptkriterierne og gaten skrives ned i en brief, før nogen skriver kode. Planen er forskellen på vibe coding og et agentic workflow: efter hver runde kan resultatet sammenholdes med hvad issuet krævede, i stedet for at prøve det og se om det føles rigtigt.",
+          pills: ["GitHub issues", "acceptkriterier", "brief før kode"],
+        },
+        {
+          label: "#3 Deleger",
           title: "Alt starter med en brief",
           paragraph:
             "Jeg lader aldrig orchestratoren skrive kode selv. Den læser issuet, skriver briefen og delegerer til en kodende model — én opgave ad gangen, altid på en feature branch adskilt fra main. Ingen ny opgave starter, før den forrige er færdig.",
           pills: ["kodende model", "én opgave ad gangen", "feature branch"],
         },
         {
-          label: "#3 Verificer",
+          label: "#4 Verificer",
           title: "Intet slipper igennem uden grønt",
           paragraph:
             "Efter hver opgave kører min QA-gate: build → lint → typecheck → tests, hvor projektet har dem. Derudover læser en uafhængig model — aldrig den samme som skrev koden — diffen read-only og giver APPROVE eller REJECT. Den, der har skrevet fejlen, er den dårligste til at se den. Kun ændringer, der består hele kæden, bliver committet. Den regel har jeg bygget ind i flowet. Ingen undtagelser.",
           pills: ["build", "lint", "typecheck", "tests"],
         },
         {
-          label: "#4 Lever",
+          label: "#5 Lever",
           title: "Fra issue til produktion",
           paragraph:
             "Fra issue til grøn pull request uden manuelle greb: læs, brief, deleger, QA og commit kører i ét flow, og mergen venter bevidst på gaten, CI og to uafhængige approvals. Når PR'en er merged, deployer Vercel automatisk. Jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
@@ -557,19 +564,13 @@ export const copy = {
       kicker: "03 — Erfaring",
       rows: [
         {
-          period: "2024 — nu",
+          period: "Jan 2022 — Okt 2026",
           role: "Frontend-udvikler",
-          company: "Minetilbud (Dayli)",
-          note: "Kom med i teamet, da Minetilbud opkøbte AVIOU. Bygger og vedligeholder Dayli Publisher: skabeloner, komponentbibliotek og løbende UX-arbejde i React, TypeScript og Storybook.",
-        },
-        {
-          period: "2022 — 2024",
-          role: "Frontend-udvikler",
-          company: "AVIOU",
-          note: "Online katalogplatform i React og TypeScript. Byggede nye funktioner og forbedrede UI-komponenter, der gjorde kundernes arbejdsflow hurtigere. Derudover webdesign og frontend-løsninger for en række kunder.",
+          company: "Dayli (tidl. Minetilbud & AVIOU)",
+          note: "Startede hos AVIOU, som blev opkøbt af Minetilbud og senere samlet under Dayli-brandet. Byggede og vedligeholdt publisher-platformen og digitale kataloger i React, TypeScript og Storybook — genanvendelige komponenter, skabeloner og kundedialogen om tekniske tilpasninger. Ansættelsen ophørte pr. 31. oktober 2026, da Dayli lukkede kontoret i Silkeborg.",
         },
         { period: "aug. — okt. 2021", role: "Frontend-udvikler, praktik", company: "Web2Media" },
-        { period: "2021", role: "PBA i webudvikling", company: "Erhvervsakademi Aarhus" },
+        { period: "2022", role: "PBA i webudvikling", company: "Erhvervsakademi Aarhus" },
         { period: "2020", role: "Multimediedesigner", company: "Erhvervsakademi Aarhus" },
       ],
     },
@@ -590,7 +591,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Åben for frontend- og AI-udviklerroller i Silkeborg og Aarhus — også gerne remote.",
+        "Åben for frontend- og AI-udviklerroller i Silkeborg og Aarhus.",
     },
   },
   en: {
@@ -611,7 +612,7 @@ export const copy = {
       metaLoc: "Silkeborg, Denmark",
       pLead: "Hi, I'm Benjamin.",
       pRest:
-        " Frontend developer with a background in multimedia design. I build visual products in React and TypeScript, with AI agents as development partners.",
+        " Frontend developer with multimedia design in my bones. I build sharp, visual products in React and TypeScript — and I run my own agent-driven pipeline: a coding model writes the code, Hermes orchestrates, and I decide. This site is one of the results.",
       btnWrite: "Get in touch",
       btnCopy: "Copy email",
       copied: "Copied ✓",
@@ -1097,21 +1098,28 @@ export const copy = {
           pills: ["mem0", "vector search", "profile per context"],
         },
         {
-          label: "#2 Delegate",
+          label: "#2 Plan",
+          title: "Nothing starts as code",
+          paragraph:
+            "Every piece of work starts as an issue with concrete requirements — not as a prompt. The requirements, the acceptance criteria and the gate are written down in a brief before anyone writes code. The plan is the difference between vibe coding and an agentic workflow: after every round the result can be checked against what the issue demanded, instead of trying it and seeing if it feels right.",
+          pills: ["GitHub issues", "acceptance criteria", "brief before code"],
+        },
+        {
+          label: "#3 Delegate",
           title: "Everything starts with a brief",
           paragraph:
             "I never let the orchestrator write code itself. It reads the issue, writes the brief and delegates to a coding model — one task at a time, always on a feature branch separated from main. No new task starts before the previous one is done.",
           pills: ["coding model", "one task at a time", "feature branch"],
         },
         {
-          label: "#3 Verify",
+          label: "#4 Verify",
           title: "Nothing ships without green",
           paragraph:
             "After every task my QA gate runs: build → lint → typecheck → tests, where the project has them. On top of that, an independent model — never the one that wrote the code — reads the diff read-only and gives APPROVE or REJECT. The one who wrote the bug is the worst at spotting it. Only changes that pass the whole chain get committed. I built that rule into the flow. No exceptions.",
           pills: ["build", "lint", "typecheck", "tests"],
         },
         {
-          label: "#4 Ship",
+          label: "#5 Ship",
           title: "From issue to production",
           paragraph:
             "From issue to a green pull request without manual steps: read, brief, delegate, QA and commit run as one flow, and the merge deliberately waits for the gate, CI and two independent approvals. Once merged, Vercel deploys automatically. I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
@@ -1133,19 +1141,13 @@ export const copy = {
       kicker: "03 — Experience",
       rows: [
         {
-          period: "2024 — now",
+          period: "Jan 2022 — Oct 2026",
           role: "Frontend developer",
-          company: "Minetilbud (Dayli)",
-          note: "Joined the team when Minetilbud acquired AVIOU. I build and maintain Dayli Publisher: templates, a component library and ongoing UX work in React, TypeScript and Storybook.",
-        },
-        {
-          period: "2022 — 2024",
-          role: "Frontend developer",
-          company: "AVIOU",
-          note: "Online catalogue platform in React and TypeScript. Built new features and improved UI components that made customers' workflows faster. Plus web design and frontend work for a range of clients.",
+          company: "Dayli (formerly Minetilbud & AVIOU)",
+          note: "Started at AVIOU, which was acquired by Minetilbud and later consolidated under the Dayli brand. Built and maintained the publisher platform and digital catalogues in React, TypeScript and Storybook — reusable components, templates and the customer dialogue on technical adjustments. The employment ended on 31 October 2026, when Dayli closed its Silkeborg office.",
         },
         { period: "Aug — Oct 2021", role: "Frontend developer, intern", company: "Web2Media" },
-        { period: "2021", role: "B.Sc. in web development", company: "Business Academy Aarhus" },
+        { period: "2022", role: "B.Sc. in web development", company: "Business Academy Aarhus" },
         { period: "2020", role: "Multimedia designer", company: "Business Academy Aarhus" },
       ],
     },
@@ -1166,7 +1168,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Open to frontend and AI developer roles in the Silkeborg and Aarhus area — remote works too.",
+        "Open to frontend and AI developer roles in the Silkeborg and Aarhus area.",
     },
   },
 } as const;
