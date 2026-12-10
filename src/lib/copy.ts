@@ -342,10 +342,10 @@ export const copy = {
       lead: "Dansk madplan, indkøb og bonafstemning til én husstand. Designet er færdigt, koden er i gang.",
       back: "Tilbage til projekter",
       statusPill: "Kodefasen",
-      statusValue: "Syv skærme designet. Fem skærme tilbage i koden.",
+      statusValue: "Ni skærme designet. Fem skærme tilbage i koden.",
       statusNote:
         "Designet er lavet i OpenDesign og ligger frosset i repoet som den visuelle sandhed. Koden bygges skærm for skærm, og der er intet i produktion endnu.",
-      galleryTitle: "Syv skærme fra designet",
+      galleryTitle: "Ni skærme fra designet",
       galleryIntro:
         "Prototypen er lavet færdig i OpenDesign, før den første kodelinje. Billederne her er taget direkte fra den.",
       galleryCounter: "af",
@@ -365,6 +365,14 @@ export const copy = {
           opskrifter: {
             caption: "Opskrifter. 48 retter med søgning, kategorier og tilbudsbadges.",
             alt: "Skærmbillede af opskriftsbanken: søgefelt, kategorichips og retter med pris og tilbud.",
+          },
+          opskrift: {
+            caption: "Opskrift. Ingredienser med status pr. vare, portioner der skalerer, og prisen pr. portion.",
+            alt: "Skærmbillede af opskriften på kartoffel-porre-suppe: ingredienslisten med PÅ LISTEN, MANGLER og HAR HJEMME, portionsvælgeren på 3 og priskortet med 24,30 kr. og knappen Start madlavning.",
+          },
+          kogetilstand: {
+            caption: "Kogetilstand. Ét trin ad gangen, et tidsbånd i bunden og en vej tilbage til trinnet.",
+            alt: "Skærmbillede af kogetilstanden: trin 1 af 4, »Gør grøntsagerne klar«, instruktionen om kartofler og porrer, og tidsbåndet nederst med fire trin.",
           },
           inspiration: {
             caption: "Inspiration. Ugens spørgsmål, et overrask-mig-forslag og kategoribånd over de samme 48 retter.",
@@ -389,7 +397,7 @@ export const copy = {
         "Tilbudsaviserne kommer hver uge, og madplanen bliver lavet i hovedet eller på et stykke papir. Så følger en indkøbsliste der ikke hænger sammen med ugens tilbud, og en bon hvor ingen bagefter kan se hvad der var mad og hvad der var alt muligt andet. Jeg ville have ét sted hvor ugen, kurven og bonen hænger sammen, til én husstand.",
       designTitle: "Designet",
       designIntro:
-        "Syv skærme på et fælles tokensæt, med mine egne uger, butikker og boner som data. Prototypen er den visuelle sandhed, og enhver designændring går gennem OpenDesign, ikke gennem en editor.",
+        "Ni skærme på et fælles tokensæt, med mine egne uger, butikker og boner som data. Prototypen er den visuelle sandhed, og enhver designændring går gennem OpenDesign, ikke gennem en editor.",
       design: [
         {
           title: "Redaktionel retning",
@@ -451,7 +459,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som syv skærme i OpenDesign. Koden er i gang, skærm for skærm, så intet er i produktion endnu.",
+        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som ni skærme i OpenDesign. Koden er i gang, skærm for skærm, så intet er i produktion endnu.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens"],
         marquee:
           "Madplan · Tilbudsaviser · Indkøbsliste · Bonafstemning · OpenDesign",
@@ -910,10 +918,10 @@ export const copy = {
       lead: "Danish meal planning, shopping and receipt reconciliation for one household. The design is finished, the code is in progress.",
       back: "Back to projects",
       statusPill: "Code phase",
-      statusValue: "Seven screens designed. Five left to code.",
+      statusValue: "Nine screens designed. Five left to code.",
       statusNote:
         "The design was made in OpenDesign and sits frozen in the repo as the visual source of truth. The code is being built screen by screen, and nothing is in production yet.",
-      galleryTitle: "Seven screens from the design",
+      galleryTitle: "Nine screens from the design",
       galleryIntro:
         "The prototype was finished in OpenDesign before the first line of code. The images here are taken straight from it.",
       galleryCounter: "of",
@@ -933,6 +941,14 @@ export const copy = {
           opskrifter: {
             caption: "Recipes. 48 dishes with search, categories and offer badges.",
             alt: "Screenshot of the recipe bank: search field, category chips and dishes with price and offer badge.",
+          },
+          opskrift: {
+            caption: "Recipe. Ingredients with a status per item, portions that scale, and the price per portion.",
+            alt: "Screenshot of the potato and leek soup recipe: the ingredient list with ON THE LIST, MISSING and ALREADY AT HOME, the portion picker at 3 and the price card showing 24.30 kr. and the Start cooking button.",
+          },
+          kogetilstand: {
+            caption: "Cooking mode. One step at a time, a timeline along the bottom and a way back to the step.",
+            alt: "Screenshot of cooking mode: step 1 of 4, \"Gør grøntsagerne klar\", the instruction about potatoes and leeks, and the four-step band along the bottom.",
           },
           inspiration: {
             caption: "Inspiration. The week's question, a surprise-me dish and category bands over the same 48 dishes.",
@@ -957,7 +973,7 @@ export const copy = {
         "The store flyers arrive every week, and the meal plan gets made in your head or on a scrap of paper. Then comes a shopping list that does not match the week's offers, and a receipt where nobody can tell afterwards what was food and what was everything else. I wanted one place where the week, the basket and the receipt hang together, for one household.",
       designTitle: "The design",
       designIntro:
-        "Seven screens on one shared set of tokens, with my own weeks, stores and receipts as the data. The prototype is the visual source of truth, and every design change goes through OpenDesign, not through an editor.",
+        "Nine screens on one shared set of tokens, with my own weeks, stores and receipts as the data. The prototype is the visual source of truth, and every design change goes through OpenDesign, not through an editor.",
       design: [
         {
           title: "An editorial direction",
@@ -1019,7 +1035,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as seven screens in OpenDesign. The code is in progress, screen by screen, so nothing is in production yet.",
+        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as nine screens in OpenDesign. The code is in progress, screen by screen, so nothing is in production yet.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens"],
         marquee:
           "Meal plan · Store flyers · Shopping list · Receipt reconciliation · OpenDesign",
