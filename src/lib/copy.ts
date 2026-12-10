@@ -295,30 +295,30 @@ export const copy = {
           body: "Test, typecheck og build kører som gate før noget committes. En REJECT er ikke en mening: den skal pege på en kommando hvis output ændrer sig efter rettelsen.",
         },
       ],
-      numbersTitle: "Hvad det koster, målt",
+      numbersTitle: "Skalaen, målt",
       numbersIntro:
-        "Hver kørsel logges fra agentens eget token-regnskab og prissættes med udbyderens katalog. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 1. december 2026, kl. 14.32, som et 30-dages vindue.",
+        "Hver kørsel logges med model, varighed og antal ændrede linjer. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 10. december 2026 som et 30-dages vindue.",
       numbers: [
         {
-          title: "143 kørsler på 30 dage",
-          body: "1,63 USD i alt. Det er under prisen for en kop kaffe for en måneds agent-arbejde.",
+          title: "183 kørsler på 30 dage",
+          body: "Koderen og revieweren kører som to separate dele, hver med sin egen kørselslog. Én logfil er én kørsel.",
         },
         {
-          title: "Revieweren er 81 % af forbruget",
-          body: "1,33 USD for 49 kørsler med QA-modellen — cirka 2,7 US-cent pr. kørsel. Det er den dyreste del af pipelinen, og den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+          title: "Revieweren er den langsomme del",
+          body: "Målt over vinduets kørsler tager QA-delen 161 af 448 minutter runtime — 36 % — og en QA-kørsel tager median 170 sekunder mod 99 for koderen. Den langsomme del er også den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
         },
         {
-          title: "910 logfiler siden august",
-          body: "Hver kørsel har sin egen log med model, varighed og forbrug, så en dyr eller langsom kørsel kan spores bagefter.",
+          title: "1.061 logfiler siden august",
+          body: "Filnavnet bærer tidspunkt og model, og indholdet viser varighed og antal ændrede linjer, så en langsom eller bred kørsel kan spores bagefter.",
         },
       ],
       numbersNote:
-        "Tallene kommer fra min egen maskine og min egen pipeline. De siger hvad delegering koster i drift — ikke hvor mange fejl der undgås.",
+        "Tallene kommer fra min egen maskine og min egen pipeline. De siger hvad delegering tager i drift — ikke hvor mange fejl der undgås.",
       limitsTitle: "Hvad jeg ikke har målt",
       limits: [
         {
           title: "Reviewerens falsk-positiv-rate",
-          body: "Jeg registrerer nu en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager, kan jeg ikke sige om revieweren er pengene værd — kun at den er billig.",
+          body: "Jeg registrerer nu en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager, kan jeg ikke sige om revieweren fanger de rigtige ting — kun hvad den tager.",
         },
         {
           title: "Fejlraten",
@@ -326,7 +326,7 @@ export const copy = {
         },
       ],
       stackTitle: "Værktøjer",
-      stack: ["Hermes Agent", "OpenCode CLI", "Nous Portal", "Next.js", "TypeScript", "Vercel"],
+      stack: ["Hermes Agent", "OpenCode CLI", "Next.js", "TypeScript", "Vercel"],
       learningTitle: "Hvad jeg tog med",
       learning:
         "Verifikation er ikke en formalitet til sidst — den er det der gør delegering forsvarligt. En agent der skal vise et resultat i stedet for at fortælle at den er færdig, er en anden slags medarbejder end en der får lov at sige \"done\".",
@@ -401,7 +401,7 @@ export const copy = {
         linkHref: "https://hermes-agent.nousresearch.com/",
         linkText: "Hermes Agent ↗︎",
         after:
-          ", Nous Researchs open source-agent, som jeg har sat op og tunet til mit workflow på en Mac Mini M4. Den kører 24/7, og jeg styrer den fra Discord — ofte fra telefonen — med Telegram ved siden af. Jeg kører to profiler, en til udvikling og en til privat, så skills, hukommelse og cron ikke blander sig. En kodende model skriver koden, og Hermes orkestrerer hele flowet fra issue til deploy. Jeg har bygget denne portfolio med den.",
+          ", Nous Researchs open source-agent, som jeg har sat op og tunet til mit workflow på en Mac Mini M4. Den kører 24/7, og jeg styrer den fra Hermes' officielle apps — iOS-appen via TestFlight og desktop-klienten på Mac. Jeg kører to profiler, en til udvikling og en til privat, så skills, hukommelse og cron ikke blander sig. Ved siden af har jeg brugt Codex, Claude Code og andre agent-harnesses — Hermes-flowet er min faste arbejdsgang. En kodende model skriver koden, og Hermes orkestrerer hele flowet fra issue til deploy. Jeg har bygget denne portfolio med den.",
       },
       steps: [
         {
@@ -415,8 +415,8 @@ export const copy = {
           label: "#2 Deleger",
           title: "Alt starter med en brief",
           paragraph:
-            "Jeg lader aldrig orchestratoren skrive kode selv. Den læser issuet, skriver briefen og delegerer til en kodende model, der implementerer i sit eget git-worktree per opgave. Sådan har jeg sat flowet op: flere opgaver kører parallelt uden at røre hinanden.",
-          pills: ["kodende model", "isolerede sessioner", "worktree per opgave"],
+            "Jeg lader aldrig orchestratoren skrive kode selv. Den læser issuet, skriver briefen og delegerer til en kodende model — én opgave ad gangen, altid på en feature branch adskilt fra main. Ingen ny opgave starter, før den forrige er færdig.",
+          pills: ["kodende model", "én opgave ad gangen", "feature branch"],
         },
         {
           label: "#3 Verificer",
@@ -429,7 +429,7 @@ export const copy = {
           label: "#4 Lever",
           title: "Fra issue til produktion",
           paragraph:
-            "Fra issue til produktion på minutter, ikke dage. Hele flowet (læs, brief, deleger, QA, commit, merge, deploy) er automatiseret, og jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
+            "Fra issue til grøn pull request uden manuelle greb: læs, brief, deleger, QA og commit kører i ét flow, og mergen venter bevidst på gaten, CI og to uafhængige approvals. Når PR'en er merged, deployer Vercel automatisk. Jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
           pills: ["GitHub issues", "conventional commits", "auto-deploy"],
         },
       ],
@@ -439,7 +439,7 @@ export const copy = {
       },
       stats: [
         { value: "24/7", label: "kører på Mac Mini M4" },
-        { value: "200+", label: "issues lukket i flowet" },
+        { value: "500+", label: "issues lukket i flowet" },
         { value: "grønt", label: "ved hver commit" },
         { value: "100%", label: "TypeScript strict" },
       ],
@@ -762,30 +762,30 @@ export const copy = {
           body: "Tests, typecheck and build run as a gate before anything is committed. A REJECT is not an opinion: it has to point at a command whose output changes after the fix.",
         },
       ],
-      numbersTitle: "What it costs, measured",
+      numbersTitle: "The scale, measured",
       numbersIntro:
-        "Every run is logged from the agent's own token accounting and priced against the provider's catalogue. These are not estimates — they can be checked line by line. Measured 1 December 2026, 14:32 CET, as a 30-day window.",
+        "Every run is logged with model, duration and changed lines. These are not estimates — they can be checked line by line. Measured 10 December 2026 as a 30-day window.",
       numbers: [
         {
-          title: "143 runs in 30 days",
-          body: "1.63 USD in total. Less than the price of a coffee for a month of agent work.",
+          title: "183 runs in 30 days",
+          body: "The coder and the reviewer run as separate legs, each with its own run log. Each log file is one run.",
         },
         {
-          title: "The reviewer is 81 % of the spend",
-          body: "1.33 USD for 49 runs on the QA model — about 2.7 US cents per run. It is the most expensive part of the pipeline, and that is the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+          title: "The reviewer is the slow part",
+          body: "Measured across the window's runs, the QA leg takes 161 of 448 minutes of runtime — 36 % — and a QA run takes a median 170 seconds versus 99 for the coder. The slow part is also the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
         },
         {
-          title: "910 log files since August",
-          body: "Every run keeps its own log with model, duration and spend, so an expensive or slow run can be traced afterwards.",
+          title: "1,061 log files since August",
+          body: "Each file is named with the timestamp and the model, and carries the duration and the changed lines, so a slow or broad run can be traced afterwards.",
         },
       ],
       numbersNote:
-        "The numbers come from my own machine and my own pipeline. They say what delegation costs to run — not how many defects it prevents.",
+        "The numbers come from my own machine and my own pipeline. They say what delegation takes to run — not how many defects it prevents.",
       limitsTitle: "What I have not measured",
       limits: [
         {
           title: "The reviewer's false-positive rate",
-          body: "I now record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases, I cannot say whether the reviewer is worth the money — only that it is cheap.",
+          body: "I now record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases, I cannot say whether the reviewer catches the right things — only what it takes.",
         },
         {
           title: "The defect rate",
@@ -793,7 +793,7 @@ export const copy = {
         },
       ],
       stackTitle: "Tools",
-      stack: ["Hermes Agent", "OpenCode CLI", "Nous Portal", "Next.js", "TypeScript", "Vercel"],
+      stack: ["Hermes Agent", "OpenCode CLI", "Next.js", "TypeScript", "Vercel"],
       learningTitle: "What I took away",
       learning:
         "Verification is not a formality at the end — it is what makes delegation defensible. An agent that has to show a result instead of reporting that it is done is a different kind of colleague from one that is allowed to say \"done\".",
@@ -868,7 +868,7 @@ export const copy = {
         linkHref: "https://hermes-agent.nousresearch.com/",
         linkText: "Hermes Agent ↗︎",
         after:
-          ", Nous Research's open source agent, which I've set up and tuned to my workflow on a Mac Mini M4. It runs 24/7, and I steer it from Discord — often from my phone — with Telegram alongside. I run two profiles, one for development and one for personal use, so skills, memory and cron don't bleed into each other. A coding model writes the code and Hermes orchestrates everything from issue to deploy. I built this portfolio with it.",
+          ", Nous Research's open source agent, which I've set up and tuned to my workflow on a Mac Mini M4. It runs 24/7, and I steer it from Hermes' official apps — the iOS app through TestFlight and the desktop client on the Mac. I run two profiles, one for development and one for personal use, so skills, memory and cron don't bleed into each other. Alongside it I have used Codex, Claude Code and other agent harnesses — the Hermes flow is my standing workflow. A coding model writes the code and Hermes orchestrates everything from issue to deploy. I built this portfolio with it.",
       },
       steps: [
         {
@@ -882,8 +882,8 @@ export const copy = {
           label: "#2 Delegate",
           title: "Everything starts with a brief",
           paragraph:
-            "I never let the orchestrator write code itself. It reads the issue, writes the brief and delegates to a coding model that implements each task in its own git worktree. That's how I set up the flow: several tasks run in parallel without touching each other.",
-          pills: ["coding model", "isolated sessions", "worktree per task"],
+            "I never let the orchestrator write code itself. It reads the issue, writes the brief and delegates to a coding model — one task at a time, always on a feature branch separated from main. No new task starts before the previous one is done.",
+          pills: ["coding model", "one task at a time", "feature branch"],
         },
         {
           label: "#3 Verify",
@@ -896,7 +896,7 @@ export const copy = {
           label: "#4 Ship",
           title: "From issue to production",
           paragraph:
-            "From issue to production in minutes, not days. The whole flow (read, brief, delegate, QA, commit, merge, deploy) is automated, and I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
+            "From issue to a green pull request without manual steps: read, brief, delegate, QA and commit run as one flow, and the merge deliberately waits for the gate, CI and two independent approvals. Once merged, Vercel deploys automatically. I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
           pills: ["GitHub issues", "conventional commits", "auto-deploy"],
         },
       ],
@@ -906,7 +906,7 @@ export const copy = {
       },
       stats: [
         { value: "24/7", label: "running on a Mac Mini M4" },
-        { value: "200+", label: "issues closed in the flow" },
+        { value: "500+", label: "issues closed in the flow" },
         { value: "green", label: "on every commit" },
         { value: "100%", label: "TypeScript strict" },
       ],
