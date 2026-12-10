@@ -7,11 +7,11 @@ import { MethodStep } from "@/components/method-step";
 import { StatsStrip } from "@/components/stats-strip";
 
 /** Per-step entrance stagger (A1), delayed off the shared `--d` reveal delay. */
-const STEP_STAGGER = ["0s", ".08s", ".16s", ".24s"];
+const STEP_STAGGER = ["0s", ".08s", ".16s", ".24s", ".32s"];
 
 /**
  * Method section (#02 — Arbejdsmetode). A head that pairs the kicker,
- * word-reveal heading and lead paragraph with the local Hermes logo, then four
+ * word-reveal heading and lead paragraph with the local Hermes logo, then five
  * staggered MethodStep cards and a StatsStrip. All copy comes from i18n; the
  * lead renders its inline-styled Hermes link as real JSX (no innerHTML).
  */
