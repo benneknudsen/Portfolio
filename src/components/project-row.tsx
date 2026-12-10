@@ -15,6 +15,7 @@ import { Reveal } from "@/components/reveal";
 type ProjectId =
   | "stride"
   | "theatreOfScreams"
+  | "gaffel"
   | "portfolio"
   | "flagvagten"
   | "futSquadLab"

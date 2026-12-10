@@ -336,6 +336,98 @@ export const copy = {
       repoLabel: "Sidens kode på GitHub",
       repoHref: "https://github.com/benneknudsen/Portfolio",
     },
+    caseGaffel: {
+      kicker: "Case — Gaffel",
+      title: "Gaffel",
+      lead: "Dansk madplan, indkøb og bonafstemning til én husstand. Designet er færdigt, koden er i gang.",
+      back: "Tilbage til projekter",
+      statusPill: "Kodefasen",
+      statusValue: "Syv skærme designet. Fem skærme tilbage i koden.",
+      statusNote:
+        "Designet er lavet i OpenDesign og ligger frosset i repoet som den visuelle sandhed. Koden bygges skærm for skærm, og der er intet i produktion endnu.",
+      galleryTitle: "Syv skærme fra designet",
+      galleryIntro:
+        "Prototypen er lavet færdig i OpenDesign, før den første kodelinje. Billederne her er taget direkte fra den.",
+      galleryCounter: "af",
+      galleryPrev: "Forrige skærm",
+      galleryNext: "Næste skærm",
+      galleryGoTo: "Gå til skærm",
+      gallery: {
+        items: {
+          uge: {
+            caption: "Ugeoverblik. Ugens fire retter, prisen pr. ret og balancen mellem dem.",
+            alt: "Skærmbillede af ugeoverblikket: terracotta-hero med ordmærket, de fire retter og kurvprisen 198,35 kr.",
+          },
+          ugestart: {
+            caption: "Ugestart. Fire trin: ugen, butikker og aviser, aviserne læst, forslagene.",
+            alt: "Skærmbillede af ugestart, trin 1 af 4: uge 46 med aftenerne man, tir, tor og fre valgt, og husstanden 2 voksne plus Sommer.",
+          },
+          opskrifter: {
+            caption: "Opskrifter. 48 retter med søgning, kategorier og tilbudsbadges.",
+            alt: "Skærmbillede af opskriftsbanken: søgefelt, kategorichips og retter med pris og tilbud.",
+          },
+          inspiration: {
+            caption: "Inspiration. Ugens spørgsmål, et overrask-mig-forslag og kategoribånd over de samme 48 retter.",
+            alt: "Skærmbillede af inspiration: mørk hero med spørgsmålet om hvad vi har lyst til i aften, kategoribånd og suppekort med priser.",
+          },
+          indkoeb: {
+            caption: "Indkøb og bon. Kurven delt i afdelinger, og bonen der skal stemme på øre.",
+            alt: "Skærmbillede af indkøb: 9 af 14 varer i kurven for 176,45 kr., afdelinger med afkrydsede varer og en bon der endnu ikke er scannet.",
+          },
+          setup: {
+            caption: "Quick setup. Husstand, butikker og hvilken retning maden skal tage, på tre trin.",
+            alt: "Skærmbillede af opsætningen: tre kolonner med husstand og børnefilter, butikker i 8600 Silkeborg og valg af motor.",
+          },
+          copilot: {
+            caption: "Copilot. Samtalen ved siden af den levende uge, med ugens retter og spørgeforslag.",
+            alt: "Skærmbillede af copilot: ugens fire retter til venstre, en åbning fra Copilot og forslag som gør fredag billigere.",
+          },
+        },
+      },
+      problemTitle: "Problemet",
+      problem:
+        "Tilbudsaviserne kommer hver uge, og madplanen bliver lavet i hovedet eller på et stykke papir. Så følger en indkøbsliste der ikke hænger sammen med ugens tilbud, og en bon hvor ingen bagefter kan se hvad der var mad og hvad der var alt muligt andet. Jeg ville have ét sted hvor ugen, kurven og bonen hænger sammen, til én husstand.",
+      designTitle: "Designet",
+      designIntro:
+        "Syv skærme på et fælles tokensæt, med mine egne uger, butikker og boner som data. Prototypen er den visuelle sandhed, og enhver designændring går gennem OpenDesign, ikke gennem en editor.",
+      design: [
+        {
+          title: "Redaktionel retning",
+          body: "Varmt terracotta, pergament og espressoblæk. Typografien bærer fladen, og strukturen kommer fra 1px-linjer og luft i stedet for bokse og rammer.",
+        },
+        {
+          title: "Tokens i bunden",
+          body: "Farver, typografi og spacing ligger i ét tokenlag som både prototypen og Next-appen læser. Ingen hex-koder i komponenterne.",
+        },
+        {
+          title: "Ægte data",
+          body: "Ugen, butikkerne, priserne og bonerne er mine egne. Prototypen viser rigtige beløb, ikke pladsholdere.",
+        },
+      ],
+      codeTitle: "Kodefasen",
+      codeIntro:
+        "Koden er en 1:1-port af prototypen, skærm for skærm, med typesikkerhed og et grønt build som gate på hver pull request.",
+      code: [
+        {
+          title: "Stillads og CI",
+          body: "Next.js 16 med App Router, TypeScript strict og tokenlaget porteret til globale CSS-lag. CI kører tsc og build på hver PR, og det er merget.",
+        },
+        {
+          title: "Fem skærme tilbage",
+          body: "Ugeoverblik, opskrift i læsetilstand, kogetilstand, indkøb med bon og ugestart er åbne issues, nummereret i den rækkefølge de bygges.",
+        },
+        {
+          title: "Ingen testsuite endnu",
+          body: "E2E venter til flows er stabile. Indtil da er gaten typesikkerhed og et grønt build, ikke en testfil der ikke findes.",
+        },
+      ],
+      nextTitle: "Hvad der mangler",
+      next: "Fem skærme, E2E på de flows der er stabile, og den første uge hvor kurven og bonen stemmer på øre i koden og ikke kun i designet.",
+      stackTitle: "Værktøjer",
+      stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens", "GitHub Actions"],
+      repoLabel: "Koden på GitHub",
+      repoHref: "https://github.com/benneknudsen/gaffel",
+    },
     projects: {
       sectionTitle: "Projekter",
       tapAgain: "Tryk igen for at åbne siden",
@@ -356,6 +448,15 @@ export const copy = {
           "Krisearkiv · Live PL-data · Poisson-simulering · SVG-grafik · QStash-refresh",
         peekLabel: "Theatre of Screams — Uniteds krisearkiv",
         status: "live",
+      },
+      gaffel: {
+        title: "Gaffel",
+        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som syv skærme i OpenDesign. Koden er i gang, skærm for skærm, så intet er i produktion endnu.",
+        facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens"],
+        marquee:
+          "Madplan · Tilbudsaviser · Indkøbsliste · Bonafstemning · OpenDesign",
+        peekLabel: "Gaffel — madplan til én husstand",
+        status: "kodefase",
       },
       portfolio: {
         title: "Portfolio",
@@ -803,6 +904,98 @@ export const copy = {
       repoLabel: "The code for this site on GitHub",
       repoHref: "https://github.com/benneknudsen/Portfolio",
     },
+    caseGaffel: {
+      kicker: "Case — Gaffel",
+      title: "Gaffel",
+      lead: "Danish meal planning, shopping and receipt reconciliation for one household. The design is finished, the code is in progress.",
+      back: "Back to projects",
+      statusPill: "Code phase",
+      statusValue: "Seven screens designed. Five left to code.",
+      statusNote:
+        "The design was made in OpenDesign and sits frozen in the repo as the visual source of truth. The code is being built screen by screen, and nothing is in production yet.",
+      galleryTitle: "Seven screens from the design",
+      galleryIntro:
+        "The prototype was finished in OpenDesign before the first line of code. The images here are taken straight from it.",
+      galleryCounter: "of",
+      galleryPrev: "Previous screen",
+      galleryNext: "Next screen",
+      galleryGoTo: "Go to screen",
+      gallery: {
+        items: {
+          uge: {
+            caption: "Weekly overview. The week's four dishes, the price per dish and the balance between them.",
+            alt: "Screenshot of the weekly overview: terracotta hero with the wordmark, the four dishes and the basket total of 198.35 kr.",
+          },
+          ugestart: {
+            caption: "Week start. Four steps: the week, stores and flyers, the flyers read, the suggestions.",
+            alt: "Screenshot of week start, step 1 of 4: week 46 with Mon, Tue, Thu and Fri selected, and the household of two adults plus Sommer.",
+          },
+          opskrifter: {
+            caption: "Recipes. 48 dishes with search, categories and offer badges.",
+            alt: "Screenshot of the recipe bank: search field, category chips and dishes with price and offer badge.",
+          },
+          inspiration: {
+            caption: "Inspiration. The week's question, a surprise-me dish and category bands over the same 48 dishes.",
+            alt: "Screenshot of inspiration: a dark hero with the question of what we feel like tonight, category bands and soup cards with prices.",
+          },
+          indkoeb: {
+            caption: "Shopping and receipt. The basket split into departments, and a receipt that has to add up to the øre.",
+            alt: "Screenshot of shopping: 9 of 14 items in the basket for 176.45 kr., departments with ticked items and a receipt that has not been scanned yet.",
+          },
+          setup: {
+            caption: "Quick setup. Household, stores and the direction the food should take, in three steps.",
+            alt: "Screenshot of setup: three columns with household and child filter, stores in 8600 Silkeborg and a choice of engine.",
+          },
+          copilot: {
+            caption: "Copilot. The conversation next to the live week, with the week's dishes and suggested questions.",
+            alt: "Screenshot of copilot: the week's four dishes on the left, an opening line from Copilot and suggestions such as making Friday cheaper.",
+          },
+        },
+      },
+      problemTitle: "The problem",
+      problem:
+        "The store flyers arrive every week, and the meal plan gets made in your head or on a scrap of paper. Then comes a shopping list that does not match the week's offers, and a receipt where nobody can tell afterwards what was food and what was everything else. I wanted one place where the week, the basket and the receipt hang together, for one household.",
+      designTitle: "The design",
+      designIntro:
+        "Seven screens on one shared set of tokens, with my own weeks, stores and receipts as the data. The prototype is the visual source of truth, and every design change goes through OpenDesign, not through an editor.",
+      design: [
+        {
+          title: "An editorial direction",
+          body: "Warm terracotta, parchment and espresso ink. The type carries the surface, and the structure comes from 1px rules and air instead of boxes and frames.",
+        },
+        {
+          title: "Tokens at the bottom",
+          body: "Colours, type and spacing live in one token layer that both the prototype and the Next app read. No hex codes in the components.",
+        },
+        {
+          title: "Real data",
+          body: "The week, the stores, the prices and the receipts are my own. The prototype shows real amounts, not placeholders.",
+        },
+      ],
+      codeTitle: "The code phase",
+      codeIntro:
+        "The code is a 1:1 port of the prototype, screen by screen, with type safety and a green build as the gate on every pull request.",
+      code: [
+        {
+          title: "Scaffold and CI",
+          body: "Next.js 16 with the App Router, TypeScript strict and the token layer ported to global CSS layers. CI runs tsc and build on every PR, and that is merged.",
+        },
+        {
+          title: "Five screens to go",
+          body: "Weekly overview, recipe in reading mode, cooking mode, shopping with receipt and week start are open issues, numbered in the order they get built.",
+        },
+        {
+          title: "No test suite yet",
+          body: "E2E waits until the flows are stable. Until then the gate is type safety and a green build, not a test file that does not exist.",
+        },
+      ],
+      nextTitle: "What is still missing",
+      next: "Five screens, E2E on the flows that are stable, and the first week where the basket and the receipt add up to the øre in the code, not just in the design.",
+      stackTitle: "Tools",
+      stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens", "GitHub Actions"],
+      repoLabel: "The code on GitHub",
+      repoHref: "https://github.com/benneknudsen/gaffel",
+    },
     projects: {
       sectionTitle: "Projects",
       tapAgain: "Tap again to visit",
@@ -823,6 +1016,15 @@ export const copy = {
           "Crisis archive · Live PL data · Poisson sims · SVG charts · QStash refresh",
         peekLabel: "Theatre of Screams — United's crisis archive",
         status: "live",
+      },
+      gaffel: {
+        title: "Gaffel",
+        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as seven screens in OpenDesign. The code is in progress, screen by screen, so nothing is in production yet.",
+        facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens"],
+        marquee:
+          "Meal plan · Store flyers · Shopping list · Receipt reconciliation · OpenDesign",
+        peekLabel: "Gaffel — meal planning for one household",
+        status: "code phase",
       },
       portfolio: {
         title: "Portfolio",

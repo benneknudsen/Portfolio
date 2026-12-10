@@ -161,7 +161,10 @@ export default async function RootLayout({
           <Nav />
           {children}
         </Providers>
-        <Analytics />
+        {/* Vercel Analytics is served by the platform at `/_vercel/insights/`,
+            so it only loads on a real deployment; a local `next start` would
+            404 the script and log a console error. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

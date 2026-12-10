@@ -5,6 +5,7 @@ export const CASES = {
   stride: "/case/stride",
   theatre: "/case/theatre",
   pipeline: "/case/pipeline",
+  gaffel: "/case/gaffel",
 } as const;
 
 export type CaseSlug = keyof typeof CASES;
