@@ -5,18 +5,20 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useLang } from "@/lib/i18n";
 
 /**
- * The seven OpenDesign screens, in the order they are shown. Paths live here
+ * The nine OpenDesign screens, in the order they are shown. Paths live here
  * and nowhere else; the copy only carries the caption and alt text, keyed by
  * `id`.
  */
 const SCREENS = [
-  { id: "uge", src: "/gaffel/uge.webp", width: 1440, height: 1440 },
-  { id: "ugestart", src: "/gaffel/ugestart.webp", width: 1440, height: 1440 },
-  { id: "opskrifter", src: "/gaffel/opskrifter.webp", width: 1440, height: 1440 },
-  { id: "inspiration", src: "/gaffel/inspiration.webp", width: 1440, height: 1440 },
-  { id: "indkoeb", src: "/gaffel/indkoeb.webp", width: 1440, height: 1440 },
-  { id: "setup", src: "/gaffel/setup.webp", width: 1440, height: 1440 },
-  { id: "copilot", src: "/gaffel/copilot.webp", width: 1440, height: 1440 },
+  { id: "uge", src: "/gaffel/uge.webp", width: 1600, height: 1600 },
+  { id: "ugestart", src: "/gaffel/ugestart.webp", width: 1600, height: 1600 },
+  { id: "opskrifter", src: "/gaffel/opskrifter.webp", width: 1600, height: 1600 },
+  { id: "opskrift", src: "/gaffel/opskrift.webp", width: 1600, height: 1600 },
+  { id: "kogetilstand", src: "/gaffel/kogetilstand.webp", width: 1600, height: 1600 },
+  { id: "inspiration", src: "/gaffel/inspiration.webp", width: 1600, height: 1600 },
+  { id: "indkoeb", src: "/gaffel/indkoeb.webp", width: 1600, height: 1600 },
+  { id: "setup", src: "/gaffel/setup.webp", width: 1600, height: 1600 },
+  { id: "copilot", src: "/gaffel/copilot.webp", width: 1600, height: 1600 },
 ] as const;
 
 const TOTAL = SCREENS.length;
@@ -74,7 +76,7 @@ export function GaffelGallery() {
   }, [emblaApi]);
 
   // Subscribe first so reInit (below) is observed and the controls start correct.
-  // Initial state needs no sync: at index 0 of seven slides prev is disabled and
+  // Initial state needs no sync: at index 0 of nine slides prev is disabled and
   // next is enabled, which is exactly what the useState defaults say.
   useEffect(() => {
     if (!emblaApi) return;
@@ -134,7 +136,7 @@ export function GaffelGallery() {
               aria-label={`${i + 1} ${c.galleryCounter} ${TOTAL}`}
             >
               <div className="ggal-frame">
-                {/* Fixed 1440×1440 WebP — already sized, so skip the optimiser. */}
+                {/* Fixed 1600×1600 WebP — already sized, so skip the optimiser. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={screen.src}
