@@ -6,7 +6,7 @@ Ordforrådet gælder al prosa der beskriver metoden: copy og cases i dette repo,
 
 | Term (DA) | Term (EN) | Brug ikke |
 | --- | --- | --- |
-| struktureret AI-assisteret udvikling | structured AI-assisted development | "AI-drevet udvikling", "AI-magi" |
+| struktureret AI-assisteret udvikling | structured AI-assisted development | "AI-drevet udvikling", "agent-baseret udviklingsflow", "AI-magi" |
 | specifikation og acceptkriterier før kode | specification and acceptance criteria before code | "prompt", "brief" i prosa |
 | isolerede git-worktrees, én opgave pr. gren | isolated git worktrees, one task per branch | "én opgave ad gangen" (modsiger metoden), "parallel udvikling" alene |
 | deterministisk kvalitetsgate: build, lint, typecheck, tests | deterministic quality gate: build, lint, typecheck, tests | "CI" alene, "grønt build" som kvalitetsbevis |
