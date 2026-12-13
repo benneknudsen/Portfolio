@@ -11,9 +11,9 @@ const STEP_STAGGER = ["0s", ".08s", ".16s", ".24s", ".32s"];
 
 /**
  * Method section (#02 — Arbejdsmetode). A head that pairs the kicker,
- * word-reveal heading and lead paragraph with the local Hermes logo, then five
- * staggered MethodStep cards and a StatsStrip. All copy comes from i18n; the
- * lead renders its inline-styled Hermes link as real JSX (no innerHTML).
+ * word-reveal heading and lead paragraph, then five staggered MethodStep
+ * cards and a StatsStrip. All copy comes from i18n; the lead renders its
+ * inline-styled link as real JSX (no innerHTML).
  */
 export function Method() {
   const { t, lang } = useLang();
@@ -38,9 +38,6 @@ export function Method() {
             {m.lead.after}
           </p>
         </div>
-        {/* Local SVG — never a CDN (AGENTS.md). */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="method-logo" src="/hermes.svg" alt="Hermes Agent" />
       </Reveal>
 
       <div className="steps">

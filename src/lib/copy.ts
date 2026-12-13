@@ -35,7 +35,7 @@ export const copy = {
       metaLoc: "Silkeborg, Danmark",
       pLead: "Hej, jeg er Benjamin.",
       pRest:
-        " Frontend-udvikler med multimediedesigner i rygmarven. Jeg bygger skarpe, visuelle produkter i React og TypeScript — og jeg kører min egen agent-drevne pipeline: en kodende model skriver koden, Hermes orkestrerer, og jeg bestemmer. Denne side er et af resultaterne.",
+        " Frontend-udvikler med multimediedesigner i rygmarven. Jeg bygger skarpe, visuelle produkter i React og TypeScript — og jeg kører min egen pipeline: jeg specificerer, en kodende model skriver koden, en uafhængig reviewer læser diffen, og jeg bestemmer. Denne side er et af resultaterne.",
       btnWrite: "Skriv til mig",
       btnCopy: "Kopiér e-mail",
       copied: "Kopieret ✓",
@@ -342,7 +342,7 @@ export const copy = {
       lead: "Dansk madplan, indkøb og bonafstemning til én husstand. Designet er færdigt, koden er i gang.",
       back: "Tilbage til projekter",
       statusPill: "Kodefasen",
-      statusValue: "Ni skærme designet. Fem skærme tilbage i koden.",
+      statusValue: "Datalaget er på plads. Inspiration og copilot mangler.",
       statusNote:
         "Designet er lavet i OpenDesign og ligger frosset i repoet som den visuelle sandhed. Koden bygges skærm for skærm, og der er intet i produktion endnu.",
       galleryTitle: "Ni skærme fra designet",
@@ -421,8 +421,8 @@ export const copy = {
           body: "Next.js 16 med App Router, TypeScript strict og tokenlaget porteret til globale CSS-lag. CI kører tsc og build på hver PR, og det er merget.",
         },
         {
-          title: "Fem skærme tilbage",
-          body: "Ugeoverblik, opskrift i læsetilstand, kogetilstand, indkøb med bon og ugestart er åbne issues, nummereret i den rækkefølge de bygges.",
+          title: "Inspiration og copilot mangler",
+          body: "Datalaget med server-side SQLite, import, opsætning og egne opskrifter er merget. Tilbage står inspiration og copilot som designprincip og eksplicit tilvalg — copiloten er ikke bygget endnu.",
         },
         {
           title: "Ingen testsuite endnu",
@@ -430,7 +430,7 @@ export const copy = {
         },
       ],
       nextTitle: "Hvad der mangler",
-      next: "Fem skærme, E2E på de flows der er stabile, og den første uge hvor kurven og bonen stemmer på øre i koden og ikke kun i designet.",
+      next: "Inspiration og copilot, E2E på de flows der er stabile, og den første uge hvor kurven og bonen stemmer på øre i koden og ikke kun i designet.",
       stackTitle: "Værktøjer",
       stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens", "GitHub Actions"],
       repoLabel: "Koden på GitHub",
@@ -459,7 +459,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som ni skærme i OpenDesign. Koden er i gang, skærm for skærm, så intet er i produktion endnu.",
+        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som ni skærme i OpenDesign. Datalaget er på plads, mens inspiration og copilot mangler — copilot som designprincip og eksplicit tilvalg, ikke en bygget funktion. Intet er i produktion endnu.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens"],
         marquee:
           "Madplan · Tilbudsaviser · Indkøbsliste · Bonafstemning · OpenDesign",
@@ -506,55 +506,55 @@ export const copy = {
     method: {
       kicker: "02 — Arbejdsmetode",
       lead: {
-        before: "Min udviklingspartner er ",
-        linkHref: "https://hermes-agent.nousresearch.com/",
-        linkText: "Hermes Agent ↗︎",
+        before: "Metoden bag arbejdet her er struktureret AI-assisteret udvikling, og ",
+        linkHref: "/case/pipeline",
+        linkText: "casen om pipelinen",
         after:
-          ", Nous Researchs open source-agent, som jeg har sat op og tunet til mit workflow på en Mac Mini M4. Den kører 24/7, og jeg styrer den fra Hermes' officielle apps — iOS-appen via TestFlight og desktop-klienten på Mac. Jeg kører to profiler, en til udvikling og en til privat, så skills, hukommelse og cron ikke blander sig. Ved siden af har jeg brugt Codex, Claude Code og andre agent-harnesses — Hermes-flowet er min faste arbejdsgang. En kodende model skriver koden, og Hermes orkestrerer hele flowet fra issue til deploy. Jeg har bygget denne portfolio med den.",
+          " beskriver værktøjerne, målingerne og credit bag den. En orkestrator driver flowet fra issue til deploy, en kodende model skriver koden og en uafhængig reviewer læser diffen, før noget merges. Jeg kører to adskilte profiler — en til udvikling og en til privat — så kontekst og rutiner ikke blander sig, og driften kører 24/7, så arbejdet kan styres hjemmefra, på farten eller ved skrivebordet. Jeg har bygget denne portfolio med metoden.",
       },
       steps: [
         {
           label: "#1 Husk",
-          title: "Persistent memory",
+          title: "Kontekst der hænger sammen",
           paragraph:
-            "Hermes husker på tværs af sessioner via mem0 og vector-søgning, så den kender mine projekter, præferencer og tidligere løsninger. Hukommelsen ligger pr. profil — en til udvikling, en til privat — så konteksten ikke flyder sammen, og jeg aldrig starter forfra.",
-          pills: ["mem0", "vector-søgning", "profil pr. kontekst"],
+            "Arbejdet husker på tværs af sessioner: projekter, præferencer og tidligere løsninger ligger samlet pr. profil, så konteksten ikke flyder sammen, og jeg aldrig starter forfra.",
+          pills: ["kontekst pr. profil", "projekter og præferencer", "tidligere løsninger"],
         },
         {
           label: "#2 Planlæg",
-          title: "Intet starter som kode",
+          title: "Specifikation før kode",
           paragraph:
-            "Alt arbejde starter som et issue med konkrete krav — ikke som en prompt. Kravene, acceptkriterierne og gaten skrives ned i en brief, før nogen skriver kode. Planen er forskellen på vibe coding og et agentic workflow: efter hver runde kan resultatet sammenholdes med hvad issuet krævede, i stedet for at prøve det og se om det føles rigtigt.",
-          pills: ["GitHub issues", "acceptkriterier", "brief før kode"],
+            "Alt arbejde starter som et issue med specifikation og acceptkriterier før kode. Kravene og gaten skrives ned, før nogen skriver kode, og resultatet kan bagefter holdes op mod det, issuet krævede — i stedet for at prøve det og se, om det føles rigtigt.",
+          pills: ["GitHub issues", "specifikation og acceptkriterier", "gate før kode"],
         },
         {
           label: "#3 Deleger",
-          title: "Alt starter med en brief",
+          title: "Parallelle moduler, seriel merge",
           paragraph:
-            "Jeg lader aldrig orchestratoren skrive kode selv. Den læser issuet, skriver briefen og delegerer til en kodende model — én opgave ad gangen, altid på en feature branch adskilt fra main. Ingen ny opgave starter, før den forrige er færdig.",
-          pills: ["kodende model", "én opgave ad gangen", "feature branch"],
+            "Jeg lader aldrig orkestratoren skrive kode selv. Den læser issuet og delegerer til en kodende model. Uafhængige moduler kører parallelt i isolerede git-worktrees, én opgave pr. gren, og merge sker serielt gennem gaten — så hovedcheckouten forbliver urørt, mens arbejdet står på.",
+          pills: ["kodende model", "parallel udførelse", "seriel merge"],
         },
         {
           label: "#4 Verificer",
-          title: "Intet slipper igennem uden grønt",
+          title: "Gate og uafhængigt review",
           paragraph:
-            "Efter hver opgave kører min QA-gate: build → lint → typecheck → tests, hvor projektet har dem. Derudover læser en uafhængig model — aldrig den samme som skrev koden — diffen read-only og giver APPROVE eller REJECT. Den, der har skrevet fejlen, er den dårligste til at se den. Kun ændringer, der består hele kæden, bliver committet. Den regel har jeg bygget ind i flowet. Ingen undtagelser.",
+            "Efter hver opgave kører den deterministiske kvalitetsgate: build, lint, typecheck og tests, hvor projektet har dem. Derudover kører et uafhængigt review af diffen før merge (APPROVE/REJECT): revieweren er en anden model end den, der skrev koden, ser kun diffen og kan ikke arve forfatterens ræsonnement. Kun ændringer, der består hele kæden, bliver committet — og merge er ejerens beslutning. Ingen undtagelser.",
           pills: ["build", "lint", "typecheck", "tests"],
         },
         {
           label: "#5 Lever",
           title: "Fra issue til produktion",
           paragraph:
-            "Fra issue til grøn pull request uden manuelle greb: læs, brief, deleger, QA og commit kører i ét flow, og mergen venter bevidst på gaten, CI og to uafhængige approvals. Når PR'en er merged, deployer Vercel automatisk. Jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
+            "Fra issue til produktion uden manuelle greb: læs, specifikation, delegering, gate, review og commit kører i ét flow, og mergen venter bevidst på gaten og det uafhængige review. Når PR'en er merged, deployer Vercel automatisk. Jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
           pills: ["GitHub issues", "conventional commits", "auto-deploy"],
         },
       ],
       selfNote: {
         label: "Hvad der stadig er mit",
-        body: "Jeg vælger trade-offs, læser hver diff og bestemmer om den er god nok. Agenten foreslår, jeg afviser. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den. En anden model læser diffen read-only og svarer APPROVE eller REJECT, og bliver den afvist, går indvendingerne ordret tilbage til den, der skrev koden. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den — og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
+        body: "Jeg vælger trade-offs, læser hver diff og bestemmer om den er god nok. Den kodende model foreslår, jeg afviser. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den. En anden model læser diffen read-only og svarer APPROVE eller REJECT, og bliver den afvist, går indvendingerne ordret tilbage til den, der skrev koden. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den — og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
       },
       stats: [
-        { value: "24/7", label: "kører på Mac Mini M4" },
+        { value: "24/7", label: "orkestratoren i kontinuerlig drift" },
         { value: "500+", label: "issues lukket i flowet" },
         { value: "grønt", label: "ved hver commit" },
         { value: "100%", label: "TypeScript strict" },
@@ -591,7 +591,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Åben for frontend- og AI-udviklerroller i Silkeborg og Aarhus.",
+        "Åben for frontendroller i React og TypeScript i Silkeborg, Aarhus og omegn.",
     },
   },
   en: {
@@ -612,7 +612,7 @@ export const copy = {
       metaLoc: "Silkeborg, Denmark",
       pLead: "Hi, I'm Benjamin.",
       pRest:
-        " Frontend developer with multimedia design in my bones. I build sharp, visual products in React and TypeScript — and I run my own agent-driven pipeline: a coding model writes the code, Hermes orchestrates, and I decide. This site is one of the results.",
+        " Frontend developer with multimedia design in my bones. I build sharp, visual products in React and TypeScript — and I run my own pipeline: I specify, a coding model writes the code, an independent reviewer reads the diff, and I decide. This site is one of the results.",
       btnWrite: "Get in touch",
       btnCopy: "Copy email",
       copied: "Copied ✓",
@@ -919,7 +919,7 @@ export const copy = {
       lead: "Danish meal planning, shopping and receipt reconciliation for one household. The design is finished, the code is in progress.",
       back: "Back to projects",
       statusPill: "Code phase",
-      statusValue: "Nine screens designed. Five left to code.",
+      statusValue: "The data layer is in place. Inspiration and the copilot are still missing.",
       statusNote:
         "The design was made in OpenDesign and sits frozen in the repo as the visual source of truth. The code is being built screen by screen, and nothing is in production yet.",
       galleryTitle: "Nine screens from the design",
@@ -998,8 +998,8 @@ export const copy = {
           body: "Next.js 16 with the App Router, TypeScript strict and the token layer ported to global CSS layers. CI runs tsc and build on every PR, and that is merged.",
         },
         {
-          title: "Five screens to go",
-          body: "Weekly overview, recipe in reading mode, cooking mode, shopping with receipt and week start are open issues, numbered in the order they get built.",
+          title: "Inspiration and the copilot are still missing",
+          body: "The data layer with server-side SQLite, import, setup and your own recipes is merged. Still to come are inspiration and the copilot as a design principle and explicit choice — the copilot is not built yet.",
         },
         {
           title: "No test suite yet",
@@ -1007,7 +1007,7 @@ export const copy = {
         },
       ],
       nextTitle: "What is still missing",
-      next: "Five screens, E2E on the flows that are stable, and the first week where the basket and the receipt add up to the øre in the code, not just in the design.",
+      next: "Inspiration and the copilot, E2E on the flows that are stable, and the first week where the basket and the receipt add up to the øre in the code, not just in the design.",
       stackTitle: "Tools",
       stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens", "GitHub Actions"],
       repoLabel: "The code on GitHub",
@@ -1036,7 +1036,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as nine screens in OpenDesign. The code is in progress, screen by screen, so nothing is in production yet.",
+        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as nine screens in OpenDesign. The data layer is in place, while inspiration and the copilot are still missing — the copilot as a design principle and explicit choice, not a built feature. Nothing is in production yet.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens"],
         marquee:
           "Meal plan · Store flyers · Shopping list · Receipt reconciliation · OpenDesign",
@@ -1083,55 +1083,55 @@ export const copy = {
     method: {
       kicker: "02 — How I work",
       lead: {
-        before: "My development partner is ",
-        linkHref: "https://hermes-agent.nousresearch.com/",
-        linkText: "Hermes Agent ↗︎",
+        before: "The approach behind the work here is structured AI-assisted development, and ",
+        linkHref: "/en/case/pipeline",
+        linkText: "the pipeline case",
         after:
-          ", Nous Research's open source agent, which I've set up and tuned to my workflow on a Mac Mini M4. It runs 24/7, and I steer it from Hermes' official apps — the iOS app through TestFlight and the desktop client on the Mac. I run two profiles, one for development and one for personal use, so skills, memory and cron don't bleed into each other. Alongside it I have used Codex, Claude Code and other agent harnesses — the Hermes flow is my standing workflow. A coding model writes the code and Hermes orchestrates everything from issue to deploy. I built this portfolio with it.",
+          " describes the tools, measurements and credit behind it. An orchestrator drives the flow from issue to deploy, a coding model writes the code and an independent reviewer reads the diff before anything merges. I run two separate profiles — one for development and one for personal use — so context and routines do not bleed into each other, and operations run 24/7, so the work can be steered from home, on the move or at my desk. I built this portfolio with the method.",
       },
       steps: [
         {
           label: "#1 Remember",
-          title: "Persistent memory",
+          title: "Context that holds together",
           paragraph:
-            "Hermes remembers across sessions via mem0 and vector search, so it knows my projects, preferences and past solutions. Memory lives per profile — one for development, one for personal — so context doesn't bleed, and I never start from scratch.",
-          pills: ["mem0", "vector search", "profile per context"],
+            "The work remembers across sessions: projects, preferences and past solutions sit together per profile, so context does not bleed, and I never start from scratch.",
+          pills: ["context per profile", "projects and preferences", "past solutions"],
         },
         {
           label: "#2 Plan",
-          title: "Nothing starts as code",
+          title: "Specification before code",
           paragraph:
-            "Every piece of work starts as an issue with concrete requirements — not as a prompt. The requirements, the acceptance criteria and the gate are written down in a brief before anyone writes code. The plan is the difference between vibe coding and an agentic workflow: after every round the result can be checked against what the issue demanded, instead of trying it and seeing if it feels right.",
-          pills: ["GitHub issues", "acceptance criteria", "brief before code"],
+            "Every piece of work starts as an issue with specification and acceptance criteria before code. The requirements and the gate are written down before anyone writes code, and the result can afterwards be held up against what the issue demanded — instead of trying it and seeing whether it feels right.",
+          pills: ["GitHub issues", "specification and acceptance criteria", "gate before code"],
         },
         {
           label: "#3 Delegate",
-          title: "Everything starts with a brief",
+          title: "Parallel modules, serial merge",
           paragraph:
-            "I never let the orchestrator write code itself. It reads the issue, writes the brief and delegates to a coding model — one task at a time, always on a feature branch separated from main. No new task starts before the previous one is done.",
-          pills: ["coding model", "one task at a time", "feature branch"],
+            "I never let the orchestrator write code itself. It reads the issue and delegates to a coding model. Independent modules run in parallel in isolated git worktrees, one task per branch, and merge happens serially through the gate — so the main checkout stays untouched while the work stands.",
+          pills: ["coding model", "parallel execution", "serial merge"],
         },
         {
           label: "#4 Verify",
-          title: "Nothing ships without green",
+          title: "Gate and independent review",
           paragraph:
-            "After every task my QA gate runs: build → lint → typecheck → tests, where the project has them. On top of that, an independent model — never the one that wrote the code — reads the diff read-only and gives APPROVE or REJECT. The one who wrote the bug is the worst at spotting it. Only changes that pass the whole chain get committed. I built that rule into the flow. No exceptions.",
+            "After every task the deterministic quality gate runs: build, lint, typecheck and tests, where the project has them. On top of that, an independent review of the diff before merge (APPROVE/REJECT) runs: the reviewer is a different model than the one that wrote the code, sees only the diff and cannot inherit the author's reasoning. Only changes that pass the whole chain get committed — and merge is the owner's decision. No exceptions.",
           pills: ["build", "lint", "typecheck", "tests"],
         },
         {
           label: "#5 Ship",
           title: "From issue to production",
           paragraph:
-            "From issue to a green pull request without manual steps: read, brief, delegate, QA and commit run as one flow, and the merge deliberately waits for the gate, CI and two independent approvals. Once merged, Vercel deploys automatically. I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
+            "From issue to production without manual steps: read, specification, delegation, gate, review and commit run as one flow, and the merge deliberately waits for the gate and the independent review. Once merged, Vercel deploys automatically. I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
           pills: ["GitHub issues", "conventional commits", "auto-deploy"],
         },
       ],
       selfNote: {
         label: "What stays mine",
-        body: "I choose the trade-offs, read every diff and decide whether it is good enough. The agent proposes, I reject. The most important rule is one I set myself: the model that writes the code must never judge it. A different model reads the diff read-only and answers APPROVE or REJECT, and on a reject the objections go back verbatim to whoever wrote the code. The rule exists because the author of a mistake is the worst person to spot it — and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
+        body: "I choose the trade-offs, read every diff and decide whether it is good enough. The coding model proposes, I reject. The most important rule is one I set myself: the model that writes the code must never judge it. A different model reads the diff read-only and answers APPROVE or REJECT, and on a reject the objections go back verbatim to whoever wrote the code. The rule exists because the author of a mistake is the worst person to spot it — and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
       },
       stats: [
-        { value: "24/7", label: "running on a Mac Mini M4" },
+        { value: "24/7", label: "orchestrator in continuous operation" },
         { value: "500+", label: "issues closed in the flow" },
         { value: "green", label: "on every commit" },
         { value: "100%", label: "TypeScript strict" },
@@ -1168,7 +1168,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Open to frontend and AI developer roles in the Silkeborg and Aarhus area.",
+        "Open to frontend roles in React and TypeScript in Silkeborg, Aarhus and surroundings.",
     },
   },
 } as const;
