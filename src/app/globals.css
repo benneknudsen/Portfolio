@@ -844,7 +844,7 @@ html, body {
    `.rv`; only layout is set here. */
 .method-head {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   gap: 32px;
   align-items: start;
 }
@@ -881,16 +881,6 @@ html, body {
 /* Inline link carries its own border-bottom (from the copy); keep it ink. */
 .method-lead a {
   color: var(--ink);
-}
-.method-logo {
-  width: clamp(56px, 6vw, 84px);
-  height: auto;
-  opacity: .9;
-  justify-self: end;
-}
-/* The SVG is black on transparent — invert it so it stays visible on dark. */
-[data-theme="dark"] .method-logo {
-  filter: invert(1);
 }
 @media (max-width: 800px) {
   .method-head {
