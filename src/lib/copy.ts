@@ -591,7 +591,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Åben for frontendroller i React og TypeScript — Silkeborg, Aarhus eller hybrid og remote.",
+        "Åben for frontendroller i React og TypeScript — Silkeborg, Aarhus og omegn, hybrid eller remote.",
     },
   },
   en: {
@@ -1168,7 +1168,7 @@ export const copy = {
       github: "GitHub",
       githubUrl: "https://github.com/benneknudsen",
       availability:
-        "Open to frontend roles in React and TypeScript — Silkeborg, Aarhus, or hybrid and remote.",
+        "Open to frontend roles in React and TypeScript — Silkeborg, Aarhus and surroundings, hybrid or remote.",
     },
   },
 } as const;
