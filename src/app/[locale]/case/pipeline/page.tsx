@@ -125,6 +125,21 @@ export default async function PipelineCasePage({
       </Reveal>
 
       <Reveal as="section" className="case-section">
+        <h2 className="case-h2">{c.qaTitle}</h2>
+        <div className="case-body">
+          <p className="case-p">{c.qaIntro}</p>
+          <ul className="case-list">
+            {c.qaItems.map((item) => (
+              <li key={item.title} className="case-item">
+                <h3 className="case-item-title">{item.title}</h3>
+                <p className="case-p">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="case-section">
         <h2 className="case-h2">{c.stackTitle}</h2>
         <ul className="case-stack">
           {c.stack.map((item) => (

@@ -207,7 +207,7 @@ export const copy = {
       decisions: [
         {
           title: "Én planlagt levering i stedet for en poller",
-          body: "Første version pollede hvert 20. minut. Den er erstattet af et regelscript, der udleder det næste øjeblik tal kan ændre sig fra kampprogrammet og planlægger én enkelt QStash-levering til det tidspunkt. En daglig GitHub Actions-watchdog reparerer en besked, der dropper.",
+          body: "Første version pollede hvert 20. minut. Den er erstattet af et regelscript, der udleder det næste øjeblik tal kan ændre sig fra kampprogrammet og planlægger én enkelt QStash-levering til det tidspunkt. En daglig GitHub Actions-watchdog reparerer en besked, der dropper. Deduplikering af planlagte dispatch-forsøg sikrer, at samme forsøg kun udløser én kørsel (theatre-of-screams@1aabcc1, 15. december 2026).",
         },
         {
           title: "Egen model i stedet for andres tal",
@@ -231,7 +231,7 @@ export const copy = {
         },
         {
           title: "Leveringen udløser en gated rebuild",
-          body: "QStash rammer /api/dispatch-refresh med en secret, som validerer payloaden med zod og udløser et repository_dispatch til GitHub. Workflowet henter PulseLive-feedet, kører npm run simulate, tager check-gaten og committer kun når et tal er flyttet: det er committet, der deployer siden.",
+          body: "QStash rammer /api/dispatch-refresh, hvor serveren verificerer signaturen med en secret, før den validerer payloaden med zod og udløser et repository_dispatch til GitHub (theatre-of-screams@9603f09, 14. december 2026). Workflowet henter PulseLive-feedet, kører npm run simulate, tager check-gaten og committer kun når et tal er flyttet: det er committet, der deployer siden.",
         },
         {
           title: "Watchdog som sikkerhedsnet",
@@ -271,12 +271,12 @@ export const copy = {
     casePipeline: {
       kicker: "Case — Udviklingspipelinen",
       title: "En pipeline der kan vise sit arbejde",
-      lead: "Sådan skriver jeg produktionskode med en kodende agent: tre faste roller, en deterministisk gate og et loft på tre review-runder. Tallene på siden er målte, ikke anslåede.",
+      lead: "Sådan skriver jeg produktionskode med en kodende agent: tre faste roller, en deterministisk gate og hver runde i loggen. Tallene på siden er målte, ikke anslåede.",
       back: "Tilbage til projekter",
       problemTitle: "Udgangspunktet",
       problem:
         "Når en agent skriver koden, flytter spørgsmålet sig fra \"læste nogen den?\" til \"hvad kan gå galt, og hvilken kontrol fanger det?\". Uden et svar på det andet spørgsmål er delegering gætværk — og en agent uden en gate rapporterer gerne succes uden at have ret.",
-      layersTitle: "Fire mekanismer",
+      layersTitle: "Fem mekanismer",
       layers: [
         {
           title: "Uafhængig reviewer på en anden model",
@@ -287,12 +287,16 @@ export const copy = {
           body: "Brief-kontrakt, review-kontrakt og fundlog ligger i orkestreringen, ikke i det repo agenten kan skrive i. Agenten kan ikke redigere sin egen dommer.",
         },
         {
-          title: "Loft på tre runder",
-          body: "Runde to og tre bærer de tidligere indvendinger ordret. Er tredje runde stadig rød, stoppes opgaven og rapporteres blokeret — en fjerde runde betyder at planen er forkert, ikke at revieweren er svær at gøre tilfreds.",
+          title: "Hver runde står i loggen",
+          body: "Hver runde logges med rundenummer, model, verdict og disposition. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
         },
         {
           title: "Bevis før dom",
           body: "Test, typecheck og build kører som gate før noget committes. En REJECT er ikke en mening: den skal pege på en kommando hvis output ændrer sig efter rettelsen.",
+        },
+        {
+          title: "Parallelle batches, seriel merge",
+          body: "To til tre issues kører ad gangen, hver i sin egen isolerede worktree fra base branch med egen gate. Hvert issue har sin egen uafhængige reviewer på en anden model end koderen, og merge er ejerens beslutning og sker serielt. Hver spec skal have en sektion der hedder Scope, og overlappende filstier afbryder hele batchen. Primær-checkouten skal være ren, fordi den er integrationspunktet. Målt 12. december 2026 over 227 kørsler er coderens median 144 s, p90 540 s, og hele regningen var $0,69, så vægur, ikke penge, er begrænsningen.",
         },
       ],
       numbersTitle: "Skalaen, målt",
@@ -305,7 +309,7 @@ export const copy = {
         },
         {
           title: "Revieweren er den langsomme del",
-          body: "Målt over vinduets kørsler tager QA-delen 161 af 448 minutter runtime — 36 % — og en QA-kørsel tager median 170 sekunder mod 99 for koderen. Den langsomme del er også den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+          body: "Målt over et 30-dages vindue den 10. december 2026 tager QA-delen 161 af 448 minutter runtime, 36 %. En QA-kørsel tager median 170 sekunder mod 99 for koderen. Den langsomme del er også den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
         },
         {
           title: "1.061 logfiler siden august",
@@ -317,12 +321,29 @@ export const copy = {
       limitsTitle: "Hvad jeg ikke har målt",
       limits: [
         {
-          title: "Reviewerens falsk-positiv-rate",
-          body: "Jeg registrerer nu en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager, kan jeg ikke sige om revieweren fanger de rigtige ting — kun hvad den tager.",
+          title: "Reviewerens falsk-positiv-rate på rigtige PR'er",
+          body: "Jeg registrerer en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager på rigtige PR'er, kan jeg ikke sige om revieweren fanger de rigtige ting, kun hvad den tager.",
         },
         {
           title: "Fejlraten",
           body: "Jeg har ikke et tal for hvor mange fejl der slipper igennem, sammenlignet med at skrive koden selv. Det kræver et korpus af ægte fejl, og det er det næste jeg bygger.",
+        },
+      ],
+      qaTitle: "Sådan er revieweren målt",
+      qaIntro:
+        "En reviewer er ikke noget værd før den er målt. Suiten kører 28 cases mod en anden model end koderen, og hver case har et fast facit (verificeret 17. december 2026).",
+      qaItems: [
+        {
+          title: "Rene diffs og én plantet fejl",
+          body: "Hver case er en ren diff eller samme diff med én plantet fejl. Begge varianter kører som et fixture-par, så revieweren ikke kan gætte ud fra formen om der er en fejl.",
+        },
+        {
+          title: "Asymmetrisk scoring",
+          body: "En falsk accept vejer tungere end en falsk afvisning. At slippe en fejl igennem er værre end at spørge om noget, der godt måtte passere.",
+        },
+        {
+          title: "Tærskler for bestået",
+          body: "Suiten består når revieweren scorer mindst 27 af 28 samlet og mindst 13 af 14 på de rene diffs. Policy-delsættet kræver 6 af 6.",
         },
       ],
       stackTitle: "Værktøjer",
@@ -342,9 +363,9 @@ export const copy = {
       lead: "Dansk madplan, indkøb og bonafstemning til én husstand. Designet er færdigt, koden er i gang.",
       back: "Tilbage til projekter",
       statusPill: "Kodefasen",
-      statusValue: "Datalaget er på plads. Inspiration og copilot mangler.",
+      statusValue: "Kodewelle 1, datalaget og de tre næste issues (#26, #27 og #28) er merget (gaffel@66b6f8c, 15. december 2026). Copilot, PWA og /inspiration er ikke bygget endnu.",
       statusNote:
-        "Designet er lavet i OpenDesign og ligger frosset i repoet som den visuelle sandhed. Koden bygges skærm for skærm, og der er intet i produktion endnu.",
+        "Designet ligger frosset i repoet som den visuelle sandhed efter OpenDesign. Ugeplanen med indkøbssnapshots, allergenkontrollen og de manuelle ugeboner er merget oven på kodewelle 1 og datalaget (gaffel@66b6f8c, 15. december 2026). Copilot, PWA og /inspiration mangler stadig, og intet er i produktion endnu.",
       galleryTitle: "Ni skærme fra designet",
       galleryIntro:
         "Prototypen er lavet færdig i OpenDesign, før den første kodelinje. Billederne her er taget direkte fra den.",
@@ -510,7 +531,7 @@ export const copy = {
         linkHref: "/case/pipeline",
         linkText: "casen om pipelinen",
         after:
-          " beskriver værktøjerne, målingerne og credit bag den. En orkestrator driver flowet fra issue til deploy, en kodende model skriver koden og en uafhængig reviewer læser diffen, før noget merges. Jeg kører to adskilte profiler — en til udvikling og en til privat — så kontekst og rutiner ikke blander sig, og driften kører 24/7, så arbejdet kan styres hjemmefra, på farten eller ved skrivebordet. Jeg har bygget denne portfolio med metoden.",
+          " beskriver værktøjerne, målingerne og credit bag den. En orkestrator driver flowet fra issue til deploy, en kodende model skriver koden, og en uafhængig reviewer på en anden model læser diffen; merge er ejerens beslutning. Jeg kører to adskilte profiler, en til udvikling og en til privat, så kontekst og rutiner ikke blander sig, og jeg har bygget denne portfolio med metoden.",
       },
       steps: [
         {
@@ -554,10 +575,10 @@ export const copy = {
         body: "Jeg vælger trade-offs, læser hver diff og bestemmer om den er god nok. Den kodende model foreslår, jeg afviser. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den. En anden model læser diffen read-only og svarer APPROVE eller REJECT, og bliver den afvist, går indvendingerne ordret tilbage til den, der skrev koden. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den — og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
       },
       stats: [
-        { value: "24/7", label: "orkestratoren i kontinuerlig drift" },
-        { value: "500+", label: "issues lukket i flowet" },
-        { value: "grønt", label: "ved hver commit" },
-        { value: "100%", label: "TypeScript strict" },
+        { value: "Flow", label: "fra issue til deploy" },
+        { value: "Kode", label: "skrevet af en kodende model" },
+        { value: "Review", label: "en anden model læser diffen" },
+        { value: "Gate", label: "build, lint, typecheck og tests" },
       ],
     },
     experience: {
@@ -784,7 +805,7 @@ export const copy = {
       decisions: [
         {
           title: "One scheduled delivery instead of a poller",
-          body: "The first version polled every 20 minutes. A rules script replaced it: it derives the next moment the numbers can change from the fixture list and schedules a single QStash delivery to that moment. A daily GitHub Actions watchdog repairs a message that drops.",
+          body: "The first version polled every 20 minutes. A rules script replaced it: it derives the next moment the numbers can change from the fixture list and schedules a single QStash delivery to that moment. A daily GitHub Actions watchdog repairs a message that drops. Deduplication of scheduled dispatch attempts ensures that the same attempt only triggers one run (theatre-of-screams@1aabcc1, 15 December 2026).",
         },
         {
           title: "A model of our own instead of someone else's numbers",
@@ -808,7 +829,7 @@ export const copy = {
         },
         {
           title: "The delivery triggers a gated rebuild",
-          body: "QStash hits /api/dispatch-refresh with a secret, which validates the payload with zod and fires a repository_dispatch to GitHub. The workflow pulls the PulseLive feed, runs npm run simulate, takes the check gate and commits only when a number moved: that commit is what deploys the page.",
+          body: "QStash hits /api/dispatch-refresh, where the server verifies the signature with a secret before it validates the payload with zod and fires a repository_dispatch to GitHub (theatre-of-screams@9603f09, 14 December 2026). The workflow pulls the PulseLive feed, runs npm run simulate, takes the check gate and commits only when a number moved: that commit is what deploys the page.",
         },
         {
           title: "A watchdog as the safety net",
@@ -848,12 +869,12 @@ export const copy = {
     casePipeline: {
       kicker: "Case — The build pipeline",
       title: "A pipeline that can show its work",
-      lead: "This is how I write production code with a coding agent: three fixed roles, a deterministic gate, and a hard limit of three review rounds. The numbers on this page are measured, not estimated.",
+      lead: "This is how I write production code with a coding agent: three fixed roles, a deterministic gate, and every round in the log. The numbers on this page are measured, not estimated.",
       back: "Back to projects",
       problemTitle: "The starting point",
       problem:
         "When an agent writes the code, the question moves from \"did anyone read it?\" to \"what can go wrong, and which check catches that?\". Without an answer to the second question, delegation is guesswork — and an agent without a gate will happily report success without being right.",
-      layersTitle: "Four mechanisms",
+      layersTitle: "Five mechanisms",
       layers: [
         {
           title: "An independent reviewer on a different model",
@@ -864,12 +885,16 @@ export const copy = {
           body: "The brief contract, the review contract and the findings log live in the orchestration, not in the repository the agent can write to. The agent cannot edit its own judge.",
         },
         {
-          title: "A three-round limit",
-          body: "Rounds two and three carry the earlier objections verbatim. If round three is still red, the task stops and is reported blocked — a fourth round means the plan is wrong, not that the reviewer is hard to please.",
+          title: "Every round is in the log",
+          body: "Every round is logged with a round number, model, verdict and disposition. Merge is the owner's decision, and the log makes it possible to see who decided what.",
         },
         {
           title: "Proof before verdict",
           body: "Tests, typecheck and build run as a gate before anything is committed. A REJECT is not an opinion: it has to point at a command whose output changes after the fix.",
+        },
+        {
+          title: "Parallel batches, serial merge",
+          body: "Two to three issues run at once, each in its own isolated worktree off the base branch with its own gate. Each issue gets its own independent reviewer on a different model than the coder, and merge is the owner's decision and happens serially. Every spec must have a section called Scope, and overlapping file paths abort the whole batch. The primary checkout must be clean, because it is the integration point. Measured 12 December 2026 across 227 runs, the coder's median is 144 s, p90 540 s, and the whole bill was $0.69, so wall-clock, not money, is the constraint.",
         },
       ],
       numbersTitle: "The scale, measured",
@@ -882,7 +907,7 @@ export const copy = {
         },
         {
           title: "The reviewer is the slow part",
-          body: "Measured across the window's runs, the QA leg takes 161 of 448 minutes of runtime — 36 % — and a QA run takes a median 170 seconds versus 99 for the coder. The slow part is also the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+          body: "In a 30-day window measured on 10 December 2026, the QA leg takes 161 of 448 minutes of runtime, 36 %. A QA run takes a median 170 seconds versus 99 for the coder. The slow part is also the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
         },
         {
           title: "1,061 log files since August",
@@ -894,12 +919,29 @@ export const copy = {
       limitsTitle: "What I have not measured",
       limits: [
         {
-          title: "The reviewer's false-positive rate",
-          body: "I now record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases, I cannot say whether the reviewer catches the right things — only what it takes.",
+          title: "The reviewer's false-positive rate on real PRs",
+          body: "I record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases on real PRs, I cannot say whether the reviewer catches the right things, only what it takes.",
         },
         {
           title: "The defect rate",
           body: "I have no number for how many defects slip through compared with writing the code myself. That needs a corpus of real defects, and it is the next thing I am building.",
+        },
+      ],
+      qaTitle: "How the reviewer is measured",
+      qaIntro:
+        "A reviewer is worth nothing until it is measured. The suite runs 28 cases against a different model than the coder, and each case has a fixed answer (verified 17 December 2026).",
+      qaItems: [
+        {
+          title: "Clean diffs and one planted error",
+          body: "Each case is a clean diff or the same diff with one planted error. Both variants run as a fixture pair, so the reviewer cannot guess from the shape whether a defect is there.",
+        },
+        {
+          title: "Asymmetric scoring",
+          body: "A false accept weighs heavier than a false reject. Letting a defect through is worse than asking about something that could have passed.",
+        },
+        {
+          title: "Pass thresholds",
+          body: "The suite passes when the reviewer scores at least 27 of 28 overall and at least 13 of 14 on the clean diffs. The policy subset requires 6 of 6.",
         },
       ],
       stackTitle: "Tools",
@@ -919,9 +961,9 @@ export const copy = {
       lead: "Danish meal planning, shopping and receipt reconciliation for one household. The design is finished, the code is in progress.",
       back: "Back to projects",
       statusPill: "Code phase",
-      statusValue: "The data layer is in place. Inspiration and the copilot are still missing.",
+      statusValue: "Code wave 1, the data layer and the next three issues (#26, #27 and #28) are merged (gaffel@66b6f8c, 15 December 2026). Copilot, the PWA and /inspiration are still missing.",
       statusNote:
-        "The design was made in OpenDesign and sits frozen in the repo as the visual source of truth. The code is being built screen by screen, and nothing is in production yet.",
+        "The design sits frozen in the repo as the visual source of truth after OpenDesign. The weekly plan with shopping snapshots, the allergen check and manual weekly receipts are merged on top of code wave 1 and the data layer (gaffel@66b6f8c, 15 December 2026). Copilot, the PWA and /inspiration are still missing, and nothing is in production yet.",
       galleryTitle: "Nine screens from the design",
       galleryIntro:
         "The prototype was finished in OpenDesign before the first line of code. The images here are taken straight from it.",
@@ -1087,7 +1129,7 @@ export const copy = {
         linkHref: "/en/case/pipeline",
         linkText: "the pipeline case",
         after:
-          " describes the tools, measurements and credit behind it. An orchestrator drives the flow from issue to deploy, a coding model writes the code and an independent reviewer reads the diff before anything merges. I run two separate profiles — one for development and one for personal use — so context and routines do not bleed into each other, and operations run 24/7, so the work can be steered from home, on the move or at my desk. I built this portfolio with the method.",
+          " describes the tools, measurements and credit behind it. An orchestrator drives from issue to deploy, a coding model writes the code, and an independent reviewer on a different model reads the diff; merge is the owner's decision. I run two profiles, one for development and one for personal use, so context and routines do not bleed, and I built this portfolio with the method.",
       },
       steps: [
         {
@@ -1131,10 +1173,10 @@ export const copy = {
         body: "I choose the trade-offs, read every diff and decide whether it is good enough. The coding model proposes, I reject. The most important rule is one I set myself: the model that writes the code must never judge it. A different model reads the diff read-only and answers APPROVE or REJECT, and on a reject the objections go back verbatim to whoever wrote the code. The rule exists because the author of a mistake is the worst person to spot it — and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
       },
       stats: [
-        { value: "24/7", label: "orchestrator in continuous operation" },
-        { value: "500+", label: "issues closed in the flow" },
-        { value: "green", label: "on every commit" },
-        { value: "100%", label: "TypeScript strict" },
+        { value: "Flow", label: "from issue to deploy" },
+        { value: "Code", label: "written by a coding model" },
+        { value: "Review", label: "a different model reads the diff" },
+        { value: "Gate", label: "build, lint, typecheck and tests" },
       ],
     },
     experience: {
