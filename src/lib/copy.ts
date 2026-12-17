@@ -288,7 +288,7 @@ export const copy = {
         },
         {
           title: "Hver runde står i loggen",
-          body: "Hver runde logges med rundenummer, model, verdict og dispositation. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
+          body: "Hver runde logges med rundenummer, model, verdict og disposition. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
         },
         {
           title: "Bevis før dom",
