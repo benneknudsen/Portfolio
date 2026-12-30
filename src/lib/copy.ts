@@ -35,7 +35,7 @@ export const copy = {
       metaLoc: "Silkeborg, Danmark",
       pLead: "Hej, jeg er Benjamin.",
       pRest:
-        " Frontend-udvikler med multimediedesigner i rygmarven. Jeg bygger skarpe, visuelle produkter i React og TypeScript — og jeg kører min egen pipeline: jeg specificerer, en kodende model skriver koden, en uafhængig reviewer læser diffen, og jeg bestemmer. Denne side er et af resultaterne.",
+        " Jeg er frontend-udvikler med baggrund som multimediedesigner. Jeg bygger brugerflader i React og TypeScript og går op i, hvordan de føles at bruge, både med musen og med en tommelfinger på skærmen.",
       btnWrite: "Skriv til mig",
       btnCopy: "Kopiér e-mail",
       copied: "Kopieret ✓",
@@ -112,7 +112,7 @@ export const copy = {
       },
       measurementsTitle: "Målinger",
       measurementsIntro:
-        "Alle tal i denne case er lab-målinger, kørt med Lighthouse CI 0.16 / Lighthouse 13.6 (5 kørsler, median) og axe 4.14 på en lokal produktionsbuild. Kommandoerne ligger i repoet.",
+        "Performance og tilgængelighed er lab-målinger, kørt med Lighthouse CI 0.16 / Lighthouse 13.6 (5 kørsler, median) og axe 4.14 på en lokal produktionsbuild. Kommandoerne ligger i repoet.",
       measurements: [
         {
           title: "Performance",
@@ -124,7 +124,7 @@ export const copy = {
         },
         {
           title: "Test",
-          body: "1462 unit-tests (Vitest) og 22 e2e-tests (Playwright), målt i kørsel 6. november 2026.",
+          body: "Den 30. december 2026 bestod alle 1542 tests i Vitest. Playwright fandt 22 tests, som jeg ikke kørte ved denne optælling.",
         },
       ],
       measurementsNote:
@@ -200,7 +200,7 @@ export const copy = {
         },
         {
           title: "Galgenhumoren er beregnet",
-          body: "Alle de absurde påstande på siden er genereret fra de samme data som layoutet læser, og nedrykningsmodellen er reproduserbar fra en publiceret seed. En dårlig uge flytter grafer og sprog sammen, uden at nogen håndskriver en joke.",
+          body: "Alle de absurde påstande på siden er genereret fra de samme data som layoutet læser, og nedrykningsmodellen er reproducerbar fra en publiceret seed. En dårlig uge flytter grafer og sprog sammen, uden at nogen håndskriver en joke.",
         },
       ],
       decisionsTitle: "Beslutningerne",
@@ -271,58 +271,58 @@ export const copy = {
     casePipeline: {
       kicker: "Case — Udviklingspipelinen",
       title: "En pipeline der kan vise sit arbejde",
-      lead: "Sådan skriver jeg produktionskode med en kodende agent: jeg sætter rammerne og godkender merge, orkestratoren specificerer og delegerer, den kodende model skriver koden, og en anden model reviewer. Tallene på siden er målte, ikke anslåede.",
+      lead: "Sådan skriver jeg produktionskode med en kodende agent: Jeg sætter rammerne og godkender merge. Orkestratoren specificerer og delegerer, den kodende model skriver koden, og en uafhængig reviewer på en anden model læser diffen. Tallene på siden er målte, ikke anslåede.",
       back: "Tilbage til projekter",
       problemTitle: "Udgangspunktet",
       problem:
-        "Når en agent skriver koden, flytter spørgsmålet sig fra \"læste nogen den?\" til \"hvad kan gå galt, og hvilken kontrol fanger det?\". Uden et svar på det andet spørgsmål er delegering gætværk — og en agent uden en gate rapporterer gerne succes uden at have ret.",
+        "Når en agent skriver koden, flytter spørgsmålet sig fra \"læste nogen den?\" til \"hvad kan gå galt, og hvilken kontrol fanger det?\". Uden et svar på det andet spørgsmål er delegering gætværk, og en agent uden en gate rapporterer gerne succes uden at have ret.",
       layersTitle: "Fem mekanismer",
       layers: [
         {
           title: "Uafhængig reviewer på en anden model",
-          body: "Samme model fanger ikke systematisk sine egne blinde pletter. Efter projektets egne checks og før commit læser en anden model end den kodende opgavebeskrivelse og diff read-only og svarer APPROVE eller REJECT med begrundelse.",
+          body: "Samme model fanger ikke systematisk sine egne blinde pletter. Efter projektets egne checks og før commit læser en anden model end den kodende model opgavebeskrivelsen og diffen read-only og svarer APPROVE eller REJECT med begrundelse.",
         },
         {
           title: "Dommeren står uden for rækkevidde",
-          body: "Brief-kontrakt, review-kontrakt og fundlog ligger i orkestreringen, ikke i det repo agenten kan skrive i. Agenten kan ikke redigere sin egen dommer.",
+          body: "Opgavekontrakt, reviewkontrakt og fundlog ligger i orkestreringen, ikke i det repo, agenten kan skrive i. Agenten kan ikke redigere sin egen dommer.",
         },
         {
           title: "Hver runde står i loggen",
-          body: "Hver runde logges med rundenummer, model, verdict og disposition. Ved REJECT går indvendingerne ordret tilbage til den, der skrev koden, der laves en retro, og når det er muligt automatiseres en regressionstest, så samme fejl fanges igen. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
+          body: "Hver runde logges med rundenummer, model, udfald og disposition. Ved REJECT går indvendingerne ordret tilbage til den, der skrev koden, og der holdes en retro. Når det er muligt, automatiseres en regressionstest, så samme fejl fanges igen. Merge er ejerens beslutning, og loggen viser hvem der afgjorde hvad.",
         },
         {
           title: "Bevis før dom og PR-gate",
-          body: "Projektets egne checks kører som gate før noget committes. En REJECT kan være en vurdering eller pege på en kommando, hvis output ændrer sig efter rettelsen. Når et commit er push'et, tager PR-gaten det i et rent worktree, kører npm ci på dette projekt, kører checks igen og kræver grøn CI. Den friske installation fra lockfilen fanger forældede afhængigheder i node_modules. En særskilt reviewer-model kører to gange på det samme bevis, og begge kørsler skal svare APPROVE. Det er samme model to gange, ikke to forskellige dommere.",
+          body: "På denne side tjekker jeg den pushede commit i et rent worktree. Med npm ci installerer jeg afhængighederne fra lockfilen, så gamle pakker på min maskine ikke skjuler fejl. Projektets kontroller og CI skal bestå. En særskilt model vurderer derefter samme ændring to gange. Begge svar skal være APPROVE.",
         },
         {
-          title: "Én opgave ad gangen, seriel merge",
-          body: "Som standard tager jeg én opgave ad gangen. Parallelle spor vælger jeg kun eksplicit, med adskilte filer i hver sin isolerede git-worktree, én opgave pr. gren, og review og merge sker serielt. Hver spec skal have en sektion der hedder Scope. Historisk, målt 12. december 2026 over 227 kørsler: coderens median er 144 s, p90 540 s, og samlet pris var $0,69.",
+          title: "Én opgave pr. gren",
+          body: "Jeg arbejder normalt på opgaverne i rækkefølge. Hvis jeg vælger at køre flere samtidig, skal de ændre forskellige filer. Så bruger jeg isolerede git-worktrees, én opgave pr. gren. Jeg gennemgår og fletter stadig ændringerne enkeltvis.",
         },
       ],
-      numbersTitle: "Skalaen, målt",
+      numbersTitle: "Et lokalt udsnit",
       numbersIntro:
-        "Hver kørsel logges med model, varighed og antal ændrede linjer. Tallene er ikke overslag — de kan efterprøves linje for linje. Målt 10. december 2026 som et 30-dages vindue.",
+        "Udsnittet er fra mine lokale portfolio-logs for 1–29. december 2026.",
       numbers: [
         {
-          title: "183 kørsler på 30 dage",
-          body: "Koderen og revieweren kører som to separate dele, hver med sin egen kørselslog. Én logfil er én kørsel.",
+          title: "Kode",
+          body: "24 kørsler med den kodende model havde en median på 64 sekunder.",
         },
         {
-          title: "Revieweren er den langsomme del",
-          body: "Målt over et 30-dages vindue den 10. december 2026 tager QA-delen 161 af 448 minutter runtime, 36 %. En QA-kørsel tager median 170 sekunder mod 99 for koderen. Den langsomme del er også den rigtige prioritering: den er den eneste kontrol der kan sige nej til en ændring der ellers består gaten.",
+          title: "Kvalitetssikring",
+          body: "De 55 QA-kørsler tog typisk 31 sekunder (median). De omfatter både review og kontrol før merge.",
         },
         {
-          title: "1.061 logfiler siden august",
-          body: "Filnavnet bærer tidspunkt og model, og indholdet viser varighed og antal ændrede linjer, så en langsom eller bred kørsel kan spores bagefter.",
+          title: "Hvad tallene viser",
+          body: "Jeg tæller afsluttede kørsler med exitkode 0 én gang pr. tidspunkt og rolle. Én pull request kan kræve flere kørsler, så tallene kan ikke sammenlignes parvis.",
         },
       ],
       numbersNote:
-        "Tallene kommer fra min egen maskine og min egen pipeline. De siger hvad delegering tager i drift — ikke hvor mange fejl der undgås.",
+        "Tallene kommer fra min egen maskine og denne portfolios logs. De viser hvad delegering tager i drift, ikke hvor mange fejl der undgås.",
       limitsTitle: "Hvad jeg ikke har målt",
       limits: [
         {
           title: "Reviewerens falsk-positiv-rate på rigtige PR'er",
-          body: "Jeg registrerer en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Indtil der er omkring tyve sager på rigtige PR'er, kan jeg ikke sige om revieweren fanger de rigtige ting, kun hvad den tager.",
+          body: "Jeg registrerer en disposition på hvert fund: rettet, afvist, bevidst eller irrelevant. Før der er omkring tyve sager på rigtige PR'er, kan jeg ikke sige, om revieweren fanger de rigtige ting, kun hvad den fanger.",
         },
         {
           title: "Fejlraten",
@@ -350,10 +350,10 @@ export const copy = {
       stack: ["Hermes Agent", "OpenCode CLI", "Next.js", "TypeScript", "Vercel"],
       learningTitle: "Hvad jeg tog med",
       learning:
-        "Verifikation er ikke en formalitet til sidst — den er det der gør delegering forsvarligt. En agent der skal vise et resultat i stedet for at fortælle at den er færdig, er en anden slags medarbejder end en der får lov at sige \"done\".",
+        "Verifikation er ikke en formalitet til sidst. Den er det, der gør delegering forsvarligt. En agent, der skal vise et resultat i stedet for at fortælle, at den er færdig, er en anden slags medarbejder end en, der får lov at sige \"done\".",
       creditTitle: "Om værktøjet",
       credit:
-        "Orkestreringen kører på Hermes Agent, open source fra Nous Research, som jeg har sat op og tunet. Jeg har ikke bygget agenten — jeg har bygget pipelinen omkring den.",
+        "Orkestreringen kører på Hermes Agent, open source fra Nous Research, som jeg har sat op og tunet. Jeg har ikke bygget agenten, men pipelinen omkring den.",
       repoLabel: "Sidens kode på GitHub",
       repoHref: "https://github.com/benneknudsen/Portfolio",
     },
@@ -489,7 +489,7 @@ export const copy = {
       },
       portfolio: {
         title: "Portfolio",
-        desc: "Jeg har bygget denne side med AI som makker. En kodende model skriver koden, Hermes orkestrerer, Vercel deployer. Du kigger allerede på resultatet. Casen beskriver pipelinen bag.",
+        desc: "På computeren følger en forhåndsvisning musemarkøren, når du peger på et projekt. På mobilen viser projekter med links en kort besked ved første tryk og åbner ved det næste.",
         facts: ["Next.js 16", "TypeScript", "Tailwind CSS", "Vercel", "AI-agenter"],
         marquee:
           "AI-drevet · Design handoff · OpenCode · Hermes Agent · Vercel",
@@ -527,52 +527,52 @@ export const copy = {
     method: {
       kicker: "02 — Arbejdsmetode",
       lead: {
-        before: "Metoden bag arbejdet her er struktureret AI-assisteret udvikling, og ",
+        before: "Arbejdet her følger struktureret AI-assisteret udvikling, og ",
         linkHref: "/case/pipeline",
         linkText: "casen om pipelinen",
         after:
-          " beskriver værktøjerne, målingerne og værktøjernes baggrund. Jeg kører to adskilte profiler, en til udvikling og en til privat, så kontekst og rutiner ikke blander sig, og jeg har bygget denne portfolio med metoden.",
+          " beskriver værktøjerne og målingerne. Jeg kører to adskilte profiler, en til udvikling og en til privat, så kontekst og rutiner ikke blander sig, og jeg har bygget denne portfolio på samme måde.",
       },
       steps: [
         {
           label: "#1 Husk",
           title: "Kontekst der hænger sammen",
           paragraph:
-            "Arbejdet husker på tværs af sessioner: projekter, præferencer og tidligere løsninger ligger samlet pr. profil, så konteksten ikke flyder sammen, og jeg aldrig starter forfra.",
+            "Projekter, præferencer og tidligere løsninger ligger samlet pr. profil, så konteksten ikke flyder sammen mellem sessioner, og jeg aldrig starter forfra.",
           pills: ["kontekst pr. profil", "projekter og præferencer", "tidligere løsninger"],
         },
         {
           label: "#2 Planlæg",
           title: "Specifikation før kode",
           paragraph:
-            "Alt arbejde starter som et issue med specifikation og acceptkriterier før kode. Jeg sætter rammerne; orkestratoren specificerer og skriver acceptkriterierne, før nogen skriver kode. Bagefter holdes resultatet op mod det, issuet krævede, i stedet for at prøve sig frem.",
+            "Alt arbejde starter som et issue med specifikation og acceptkriterier. Jeg sætter rammerne, og orkestratoren specificerer og skriver kriterierne, før nogen skriver kode. Bagefter holdes resultatet op mod det, issuet krævede, i stedet for at prøve sig frem.",
           pills: ["GitHub issues", "specifikation og acceptkriterier", "gate før kode"],
         },
         {
           label: "#3 Deleger",
-          title: "Én opgave ad gangen, seriel merge",
+          title: "Én opgave pr. gren",
           paragraph:
-            "Jeg lader aldrig orkestratoren skrive kode selv. Den specificerer og delegerer til en kodende model, som skriver koden. Som standard tager jeg én opgave ad gangen. Parallelle spor vælger jeg kun eksplicit, når filerne er adskilte og hver har sin egen worktree. Review og merge sker serielt.",
+            "Orkestratoren deler arbejdet op og giver opgaven til den kodende model. Jeg bruger kun isolerede git-worktrees til parallelle opgaver, når de ændrer forskellige filer.",
           pills: ["kodende model", "én opgave ad gangen", "seriel merge"],
         },
         {
           label: "#4 Verificer",
           title: "Gate og uafhængigt review",
           paragraph:
-            "Efter hver opgave kører projektets egne checks som deterministisk gate: build, lint, typecheck og tests, hvor projektet har dem. Derefter læser en anden model opgavebeskrivelse og diff read-only før commit og svarer APPROVE eller REJECT. Ændringer, der består hele kæden, bliver committet, og merge er ejerens beslutning.",
+            "Efter hver opgave kører projektets egne checks som deterministisk gate: build, lint, typecheck og tests, hvor projektet har dem. Derefter læser en anden model opgavebeskrivelse og diff read-only og svarer APPROVE eller REJECT før commit. Merge er ejerens beslutning.",
           pills: ["projektets checks", "read-only review", "APPROVE/REJECT", "før commit"],
         },
         {
           label: "#5 Lever",
           title: "Fra issue til produktion",
           paragraph:
-            "Når gaten og den anden models review er bestået, godkender jeg merge, og siden går live. Jeg tjekker den live side efter deploy, for eksempel at LinkedIn-linket i footeren fører til min profil på både dansk og engelsk.",
+            "Når gaten og den anden models review er bestået, godkender jeg merge, og siden går live. Efter deploy tjekker jeg den, for eksempel at LinkedIn-linket i footeren fører til min profil på både dansk og engelsk.",
           pills: ["GitHub issues", "conventional commits", "tjek efter deploy"],
         },
       ],
       selfNote: {
         label: "Hvad der stadig er mit",
-        body: "Jeg vælger trade-offs og bestemmer, hvad der er godt nok. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den; en anden model læser diffen read-only og svarer APPROVE eller REJECT. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den, og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
+        body: "Jeg bestemmer, hvornår en ændring er god nok. En af mine regler er, at den model, der skriver koden, aldrig må godkende sit eget arbejde.",
       },
       stats: [
         { value: "Flow", label: "fra issue til deploy" },
@@ -639,7 +639,7 @@ export const copy = {
       metaLoc: "Silkeborg, Denmark",
       pLead: "Hi, I'm Benjamin.",
       pRest:
-        " Frontend developer with multimedia design in my bones. I build sharp, visual products in React and TypeScript — and I run my own pipeline: I specify, a coding model writes the code, an independent reviewer reads the diff, and I decide. This site is one of the results.",
+        " I’m a frontend developer with a background in multimedia design. I build interfaces in React and TypeScript, paying as much attention to how they feel under your thumb as to how they work with a mouse.",
       btnWrite: "Get in touch",
       btnCopy: "Copy email",
       copied: "Copied ✓",
@@ -716,7 +716,7 @@ export const copy = {
       },
       measurementsTitle: "Measurements",
       measurementsIntro:
-        "Every number in this case is a lab measurement, run with Lighthouse CI 0.16 / Lighthouse 13.6 (five runs, median) and axe 4.14 against a local production build. The commands are in the repository.",
+        "Performance and accessibility are lab measurements, run with Lighthouse CI 0.16 / Lighthouse 13.6 (five runs, median) and axe 4.14 against a local production build. The commands are in the repository.",
       measurements: [
         {
           title: "Performance",
@@ -728,7 +728,7 @@ export const copy = {
         },
         {
           title: "Tests",
-          body: "1462 unit tests (Vitest) and 22 end-to-end tests (Playwright), measured in the run on 6 November 2026.",
+          body: "On 30 December 2026, all 1542 Vitest tests passed. Playwright found 22 tests that I did not run for this count.",
         },
       ],
       measurementsNote:
@@ -875,58 +875,58 @@ export const copy = {
     casePipeline: {
       kicker: "Case — The build pipeline",
       title: "A pipeline that can show its work",
-      lead: "This is how I write production code with a coding agent: I set the constraints and authorize the merge, the orchestrator specifies and delegates, the coding model writes the code, and a different model reviews it. The numbers on this page are measured, not estimated.",
+      lead: "This is how I write production code with a coding agent: I set the constraints and approve the merge. The orchestrator specifies and delegates, the coding model writes the code, and an independent reviewer on a different model reads the diff. The numbers on this page are measured, not estimated.",
       back: "Back to projects",
       problemTitle: "The starting point",
       problem:
-        "When an agent writes the code, the question moves from \"did anyone read it?\" to \"what can go wrong, and which check catches that?\". Without an answer to the second question, delegation is guesswork — and an agent without a gate will happily report success without being right.",
+        "When an agent writes the code, the question moves from \"did anyone read it?\" to \"what can go wrong, and which check catches that?\". Without an answer to the second question, delegation is guesswork, and an agent without a gate will happily report success without being right.",
       layersTitle: "Five mechanisms",
       layers: [
         {
           title: "An independent reviewer on a different model",
-          body: "The same model does not systematically catch its own blind spots. After the project's own checks and before commit, a different model than the coder reads the brief and diff read-only and answers APPROVE or REJECT with a reason.",
+          body: "The same model does not reliably catch its own blind spots. After the project's own checks and before commit, a model other than the coder reads the specification and the diff read-only, then answers APPROVE or REJECT with a reason.",
         },
         {
           title: "The judge sits out of reach",
-          body: "The brief contract, the review contract and the findings log live in the orchestration, not in the repository the agent can write to. The agent cannot edit its own judge.",
+          body: "The task contract, the review contract and the findings log live in the orchestration, not in the repository the agent can write to. The agent cannot edit its own judge.",
         },
         {
           title: "Every round is in the log",
-          body: "Every round is logged with a round number, model, verdict and disposition. On REJECT, the objections go back verbatim to whoever wrote the code, a retro follows, and where possible a regression check is automated so the same error is caught again. Merge is the owner's decision, and the log makes it possible to see who decided what.",
+          body: "Every round is logged with a round number, model, verdict and disposition. On REJECT, the objections go back verbatim to whoever wrote the code and a retro follows. Where possible, a regression test is automated so the same error is caught again. Merge is the owner's decision, and the log shows who decided what.",
         },
         {
           title: "Proof before verdict and a PR gate",
-          body: "The project's own checks run as a gate before anything is committed. A REJECT can be a judgment call or point to a command whose output changes after the fix. Once a commit is pushed, the PR gate takes it in a clean worktree, runs npm ci on this project, reruns the checks and requires green CI. The fresh install from the lockfile catches stale dependencies in node_modules. A separate reviewer model runs twice on the same evidence, and both runs must answer APPROVE. It is the same model twice, not two different judges.",
+          body: "On this site I check the pushed commit in a clean worktree. With npm ci I install the dependencies from the lockfile, so old packages on my machine cannot hide errors. The project's checks and CI must pass. A separate model then reviews the same change twice. Both answers must be APPROVE.",
         },
         {
-          title: "One task at a time, serial merge",
-          body: "By default I take one task at a time. I only choose parallel tracks explicitly, with disjoint files in separate isolated git worktrees, one task per branch, and review and merge happen serially. Every spec must have a section called Scope. Historical, measured 12 December 2026 across 227 runs: the coder's median is 144 s, p90 540 s, and the total bill was $0.69.",
+          title: "One task per branch",
+          body: "I usually work on tasks one after another. If I choose to run several at once, they must change different files. Then I use isolated git worktrees, one task per branch. I still review and merge the changes one at a time.",
         },
       ],
-      numbersTitle: "The scale, measured",
+      numbersTitle: "A local sample",
       numbersIntro:
-        "Every run is logged with model, duration and changed lines. These are not estimates — they can be checked line by line. Measured 10 December 2026 as a 30-day window.",
+        "The sample comes from my local portfolio logs for 1–29 December 2026.",
       numbers: [
         {
-          title: "183 runs in 30 days",
-          body: "The coder and the reviewer run as separate legs, each with its own run log. Each log file is one run.",
+          title: "Code",
+          body: "24 runs with the coding model had a median of 64 seconds.",
         },
         {
-          title: "The reviewer is the slow part",
-          body: "In a 30-day window measured on 10 December 2026, the QA leg takes 161 of 448 minutes of runtime, 36 %. A QA run takes a median 170 seconds versus 99 for the coder. The slow part is also the right priority: it is the only check that can say no to a change that would otherwise pass the gate.",
+          title: "Quality assurance",
+          body: "The 55 QA runs typically took 31 seconds (median). They cover both review and pre-merge checks.",
         },
         {
-          title: "1,061 log files since August",
-          body: "Each file is named with the timestamp and the model, and carries the duration and the changed lines, so a slow or broad run can be traced afterwards.",
+          title: "What the numbers show",
+          body: "I count completed runs with exit code 0 once per timestamp and role. One pull request can require several runs, so the numbers cannot be compared in pairs.",
         },
       ],
       numbersNote:
-        "The numbers come from my own machine and my own pipeline. They say what delegation takes to run — not how many defects it prevents.",
+        "The numbers come from my own machine and this portfolio's logs. They show what delegation takes to run, not how many defects it prevents.",
       limitsTitle: "What I have not measured",
       limits: [
         {
           title: "The reviewer's false-positive rate on real PRs",
-          body: "I record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases on real PRs, I cannot say whether the reviewer catches the right things, only what it takes.",
+          body: "I record a disposition on every finding: fixed, rejected, intentional or irrelevant. Until there are around twenty cases on real PRs, I cannot say whether the reviewer catches the right things, only what it flags.",
         },
         {
           title: "The defect rate",
@@ -954,10 +954,10 @@ export const copy = {
       stack: ["Hermes Agent", "OpenCode CLI", "Next.js", "TypeScript", "Vercel"],
       learningTitle: "What I took away",
       learning:
-        "Verification is not a formality at the end — it is what makes delegation defensible. An agent that has to show a result instead of reporting that it is done is a different kind of colleague from one that is allowed to say \"done\".",
+        "Verification is not a formality at the end. It is what makes delegation defensible. An agent that has to show a result instead of reporting that it is done is a different kind of colleague from one that is allowed to say \"done\".",
       creditTitle: "About the tooling",
       credit:
-        "The orchestration runs on Hermes Agent, open source from Nous Research, which I set up and tuned. I did not build the agent — I built the pipeline around it.",
+        "The orchestration runs on Hermes Agent, open source from Nous Research, which I set up and tuned. I did not build the agent; I built the pipeline around it.",
       repoLabel: "The code for this site on GitHub",
       repoHref: "https://github.com/benneknudsen/Portfolio",
     },
@@ -1093,7 +1093,7 @@ export const copy = {
       },
       portfolio: {
         title: "Portfolio",
-        desc: "I built this site with AI as my coding partner. A coding model writes the code, Hermes orchestrates, Vercel deploys. You're already looking at the result. The case describes the pipeline behind it.",
+        desc: "On desktop, a preview follows your cursor as you hover over a project. On mobile, projects with links show a hint on the first tap and open on the second.",
         facts: ["Next.js 16", "TypeScript", "Tailwind CSS", "Vercel", "AI agents"],
         marquee:
           "AI-driven · Design handoff · OpenCode · Hermes Agent · Vercel",
@@ -1131,52 +1131,52 @@ export const copy = {
     method: {
       kicker: "02 — How I work",
       lead: {
-        before: "The approach behind the work here is structured AI-assisted development, and ",
+        before: "The work here follows structured AI-assisted development, and ",
         linkHref: "/en/case/pipeline",
         linkText: "the pipeline case",
         after:
-          " describes the tools, measurements and tooling background. I run two profiles, development and personal, so context and routines stay separate, and I built this portfolio with the method.",
+          " describes the tools and measurements. I run two separate profiles, development and personal, so context and routines stay separate, and I built this portfolio the same way.",
       },
       steps: [
         {
           label: "#1 Remember",
           title: "Context that holds together",
           paragraph:
-            "The work remembers across sessions: projects, preferences and past solutions sit together per profile, so context does not bleed, and I never start from scratch.",
+            "Projects, preferences and past solutions sit together per profile, so context does not bleed between sessions, and I never start from scratch.",
           pills: ["context per profile", "projects and preferences", "past solutions"],
         },
         {
           label: "#2 Plan",
           title: "Specification before code",
           paragraph:
-            "Every piece of work starts as an issue with specification and acceptance criteria before code. I set the constraints; the orchestrator specifies and writes the acceptance criteria before anyone writes code. Afterwards the result is held up against what the issue demanded, not tested by feel.",
+            "Every piece of work starts as an issue with a specification and acceptance criteria before code. I set the constraints, and the orchestrator specifies and writes the acceptance criteria. Afterwards the result is held up against what the issue asked for, not tested by feel.",
           pills: ["GitHub issues", "specification and acceptance criteria", "gate before code"],
         },
         {
           label: "#3 Delegate",
-          title: "One task at a time, serial merge",
+          title: "One task per branch",
           paragraph:
-            "I never let the orchestrator write code itself. It specifies and delegates to a coding model, which writes the code. By default I take one task at a time. I only choose parallel tracks explicitly, with disjoint files and a separate worktree each. Review and merge happen serially.",
+            "The orchestrator breaks down the work and hands it to the coding model. When tasks touch different files, I can run them in parallel in isolated git worktrees.",
           pills: ["coding model", "one task at a time", "serial merge"],
         },
         {
           label: "#4 Verify",
           title: "Gate and independent review",
           paragraph:
-            "After each task the project's checks run as a deterministic gate: build, lint, typecheck and tests, where the project has them. Then a different model reads the brief and diff read-only before commit and answers APPROVE or REJECT. Changes that pass are committed, and merge is the owner's decision.",
+            "After each task the project's checks run as a deterministic gate: build, lint, typecheck and tests, where the project has them. Then a different model reads the specification and diff read-only and answers APPROVE or REJECT before commit. Merge is the owner's decision.",
           pills: ["project checks", "read-only review", "APPROVE/REJECT", "before commit"],
         },
         {
           label: "#5 Ship",
           title: "From issue to production",
           paragraph:
-            "Once the gate and the review by the other model pass, I authorize the merge, and the site goes live. I check the live site after deploy, for example that the LinkedIn link in the footer lands on my profile in both Danish and English.",
+            "Once the gate and the other model's review pass, I approve the merge, and the site goes live. After deploy I check it, for example that the LinkedIn link in the footer lands on my profile in both Danish and English.",
           pills: ["GitHub issues", "conventional commits", "check after deploy"],
         },
       ],
       selfNote: {
         label: "What stays mine",
-        body: "I choose the trade-offs and decide what is good enough. The most important rule is one I set myself: the model that writes the code must never judge it; a different model reads the diff read-only and answers APPROVE or REJECT. The rule exists because the author of a mistake is the worst person to spot it, and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
+        body: "I decide when a change is ready. One rule I set is that the model writing the code can never approve its own work.",
       },
       stats: [
         { value: "Flow", label: "from issue to deploy" },
