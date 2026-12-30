@@ -360,15 +360,15 @@ export const copy = {
     caseGaffel: {
       kicker: "Case — Gaffel",
       title: "Gaffel",
-      lead: "Dansk madplan, indkøb og bonafstemning til én husstand. Designet er færdigt, koden er i gang.",
+      lead: "Dansk madplan, indkøb og bonafstemning til én husstand.",
       back: "Tilbage til projekter",
       statusPill: "Kodefasen",
-      statusValue: "Kodewelle 1, datalaget og de tre næste issues (#26, #27 og #28) er merget (gaffel@66b6f8c, 15. december 2026). Copilot, PWA og /inspiration er ikke bygget endnu.",
+      statusValue: "Ugeplanen med indkøb, allergenkontrollen og de manuelle ugeboner er bygget og testet. Copilot, PWA og inspiration er ikke bygget.",
       statusNote:
-        "Designet ligger frosset i repoet som den visuelle sandhed efter OpenDesign. Ugeplanen med indkøbssnapshots, allergenkontrollen og de manuelle ugeboner er merget oven på kodewelle 1 og datalaget (gaffel@66b6f8c, 15. december 2026). Copilot, PWA og /inspiration mangler stadig, og intet er i produktion endnu.",
+        "Jeg er i gang med et større redesign af Gaffel i OpenDesign. Skærmbillederne her er den oprindelige prototype, ikke den endelige app. Intet er i produktion endnu.",
       galleryTitle: "Ni skærme fra designet",
       galleryIntro:
-        "Prototypen er lavet færdig i OpenDesign, før den første kodelinje. Billederne her er taget direkte fra den.",
+        "Billederne her er fra den oprindelige prototype i OpenDesign.",
       galleryCounter: "af",
       galleryPrev: "Forrige skærm",
       galleryNext: "Næste skærm",
@@ -418,7 +418,7 @@ export const copy = {
         "Tilbudsaviserne kommer hver uge, og madplanen bliver lavet i hovedet eller på et stykke papir. Så følger en indkøbsliste der ikke hænger sammen med ugens tilbud, og en bon hvor ingen bagefter kan se hvad der var mad og hvad der var alt muligt andet. Jeg ville have ét sted hvor ugen, kurven og bonen hænger sammen, til én husstand.",
       designTitle: "Designet",
       designIntro:
-        "Ni skærme på et fælles tokensæt, med mine egne uger, butikker og boner som data. Prototypen er den visuelle sandhed, og enhver designændring går gennem OpenDesign, ikke gennem en editor.",
+        "Ni skærme på et fælles tokensæt, med mine egne uger, butikker og boner som data.",
       design: [
         {
           title: "Redaktionel retning",
@@ -435,23 +435,23 @@ export const copy = {
       ],
       codeTitle: "Kodefasen",
       codeIntro:
-        "Koden er en 1:1-port af prototypen, skærm for skærm, med typesikkerhed og et grønt build som gate på hver pull request.",
+        "Koden bygges skærm for skærm ud fra prototypen.",
       code: [
         {
           title: "Stillads og CI",
-          body: "Next.js 16 med App Router, TypeScript strict og tokenlaget porteret til globale CSS-lag. CI kører tsc og build på hver PR, og det er merget.",
+          body: "Next.js 16 med App Router, TypeScript strict og tokenlaget porteret til globale CSS-lag. CI kører tsc --noEmit, Vitest og build på hver pull request.",
         },
         {
-          title: "Inspiration og copilot mangler",
-          body: "Datalaget med server-side SQLite, import, opsætning og egne opskrifter er merget. Tilbage står inspiration og copilot som designprincip og eksplicit tilvalg — copiloten er ikke bygget endnu.",
+          title: "Bygget og ikke bygget",
+          body: "Ugeplanen med indkøb, allergenkontrollen og de manuelle ugeboner er på plads sammen med datalaget. Copilot, PWA og inspiration findes ikke i koden.",
         },
         {
-          title: "Ingen testsuite endnu",
-          body: "E2E venter til flows er stabile. Indtil da er gaten typesikkerhed og et grønt build, ikke en testfil der ikke findes.",
+          title: "Tests med Vitest",
+          body: "Vitest dækker allergenkontrollen, de manuelle boner og indkøb.",
         },
       ],
       nextTitle: "Hvad der mangler",
-      next: "Inspiration og copilot, E2E på de flows der er stabile, og den første uge hvor kurven og bonen stemmer på øre i koden og ikke kun i designet.",
+      next: "Copilot, PWA og inspiration mangler.",
       stackTitle: "Værktøjer",
       stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens", "GitHub Actions"],
       repoLabel: "Koden på GitHub",
@@ -480,7 +480,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Designet er færdigt og leveret som ni skærme i OpenDesign. Datalaget er på plads, mens inspiration og copilot mangler — copilot som designprincip og eksplicit tilvalg, ikke en bygget funktion. Intet er i produktion endnu.",
+        desc: "Dansk madplan-, tilbuds- og indkøbsapp til én husstand: fire aftener, én kurv og en bon der skal stemme på øre. Et større redesign af Gaffel er i gang i OpenDesign. Ugeplanen med indkøb, allergenkontrol og manuelle boner er bygget; copilot, PWA og inspiration mangler.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS-tokens"],
         marquee:
           "Madplan · Tilbudsaviser · Indkøbsliste · Bonafstemning · OpenDesign",
@@ -964,15 +964,15 @@ export const copy = {
     caseGaffel: {
       kicker: "Case — Gaffel",
       title: "Gaffel",
-      lead: "Danish meal planning, shopping and receipt reconciliation for one household. The design is finished, the code is in progress.",
+      lead: "Danish meal planning, shopping and receipt reconciliation for one household.",
       back: "Back to projects",
       statusPill: "Code phase",
-      statusValue: "Code wave 1, the data layer and the next three issues (#26, #27 and #28) are merged (gaffel@66b6f8c, 15 December 2026). Copilot, the PWA and /inspiration are still missing.",
+      statusValue: "The weekly plan with shopping, the allergen check and manual weekly receipts are built and tested. Copilot, the PWA and inspiration are not built.",
       statusNote:
-        "The design sits frozen in the repo as the visual source of truth after OpenDesign. The weekly plan with shopping snapshots, the allergen check and manual weekly receipts are merged on top of code wave 1 and the data layer (gaffel@66b6f8c, 15 December 2026). Copilot, the PWA and /inspiration are still missing, and nothing is in production yet.",
+        "I am in the middle of a major redesign of Gaffel in OpenDesign. The screenshots here are the original prototype, not the final app. Nothing is in production yet.",
       galleryTitle: "Nine screens from the design",
       galleryIntro:
-        "The prototype was finished in OpenDesign before the first line of code. The images here are taken straight from it.",
+        "The images here are from the original prototype in OpenDesign.",
       galleryCounter: "of",
       galleryPrev: "Previous screen",
       galleryNext: "Next screen",
@@ -1022,7 +1022,7 @@ export const copy = {
         "The store flyers arrive every week, and the meal plan gets made in your head or on a scrap of paper. Then comes a shopping list that does not match the week's offers, and a receipt where nobody can tell afterwards what was food and what was everything else. I wanted one place where the week, the basket and the receipt hang together, for one household.",
       designTitle: "The design",
       designIntro:
-        "Nine screens on one shared set of tokens, with my own weeks, stores and receipts as the data. The prototype is the visual source of truth, and every design change goes through OpenDesign, not through an editor.",
+        "Nine screens on one shared set of tokens, with my own weeks, stores and receipts as the data.",
       design: [
         {
           title: "An editorial direction",
@@ -1039,23 +1039,23 @@ export const copy = {
       ],
       codeTitle: "The code phase",
       codeIntro:
-        "The code is a 1:1 port of the prototype, screen by screen, with type safety and a green build as the gate on every pull request.",
+        "The code is built screen by screen from the prototype.",
       code: [
         {
           title: "Scaffold and CI",
-          body: "Next.js 16 with the App Router, TypeScript strict and the token layer ported to global CSS layers. CI runs tsc and build on every PR, and that is merged.",
+          body: "Next.js 16 with the App Router, TypeScript strict and the token layer ported to global CSS layers. CI runs tsc --noEmit, Vitest and build on every pull request.",
         },
         {
-          title: "Inspiration and the copilot are still missing",
-          body: "The data layer with server-side SQLite, import, setup and your own recipes is merged. Still to come are inspiration and the copilot as a design principle and explicit choice — the copilot is not built yet.",
+          title: "Built and not built",
+          body: "The weekly plan with shopping, the allergen check and manual weekly receipts are in place with the data layer. Copilot, the PWA and inspiration are not in the code.",
         },
         {
-          title: "No test suite yet",
-          body: "E2E waits until the flows are stable. Until then the gate is type safety and a green build, not a test file that does not exist.",
+          title: "Tests with Vitest",
+          body: "Vitest covers the allergen check, manual receipts and shopping.",
         },
       ],
       nextTitle: "What is still missing",
-      next: "Inspiration and the copilot, E2E on the flows that are stable, and the first week where the basket and the receipt add up to the øre in the code, not just in the design.",
+      next: "Copilot, the PWA and inspiration are missing.",
       stackTitle: "Tools",
       stack: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens", "GitHub Actions"],
       repoLabel: "The code on GitHub",
@@ -1084,7 +1084,7 @@ export const copy = {
       },
       gaffel: {
         title: "Gaffel",
-        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. The design is finished and delivered as nine screens in OpenDesign. The data layer is in place, while inspiration and the copilot are still missing — the copilot as a design principle and explicit choice, not a built feature. Nothing is in production yet.",
+        desc: "Danish meal-planning, offer and shopping app for one household: four evenings, one basket and a receipt that has to add up to the øre. A major redesign of Gaffel is underway in OpenDesign. The weekly plan with shopping, the allergen check and manual receipts are built; copilot, the PWA and inspiration are missing.",
         facts: ["Next.js 16", "TypeScript", "OpenDesign", "CSS tokens"],
         marquee:
           "Meal plan · Store flyers · Shopping list · Receipt reconciliation · OpenDesign",

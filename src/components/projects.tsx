@@ -57,7 +57,6 @@ export function Projects() {
           index="06"
           id="flagvagten"
           peekSrc="/flagvagten-preview.webp"
-          href="https://github.com/benneknudsen/flagvagten"
         />
         <ProjectRow
           index="07"

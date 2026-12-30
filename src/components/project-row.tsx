@@ -100,9 +100,11 @@ export function ProjectRow({ index, id, peekSrc, href, external = true }: Projec
               .join(" ")}
           >
             {p.title}
-            <span className="prow-arrow" aria-hidden>
-              {"↗\uFE0E"}
-            </span>
+            {href && (
+              <span className="prow-arrow" aria-hidden>
+                {"↗\uFE0E"}
+              </span>
+            )}
           </h3>
           <span className="prow-status">{p.status}</span>
         </div>

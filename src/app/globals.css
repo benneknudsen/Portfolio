@@ -650,6 +650,8 @@ html, body {
   align-items: start;
   padding: clamp(28px, 5vh, 56px) 0;
   color: var(--ink);
+}
+a.prow-inner {
   cursor: pointer;
 }
 .prow-index {
