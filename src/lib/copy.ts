@@ -271,7 +271,7 @@ export const copy = {
     casePipeline: {
       kicker: "Case — Udviklingspipelinen",
       title: "En pipeline der kan vise sit arbejde",
-      lead: "Sådan skriver jeg produktionskode med en kodende agent: tre faste roller, en deterministisk gate og hver runde i loggen. Tallene på siden er målte, ikke anslåede.",
+      lead: "Sådan skriver jeg produktionskode med en kodende agent: jeg sætter rammerne og godkender merge, orkestratoren specificerer og delegerer, den kodende model skriver koden, og en anden model reviewer. Tallene på siden er målte, ikke anslåede.",
       back: "Tilbage til projekter",
       problemTitle: "Udgangspunktet",
       problem:
@@ -280,7 +280,7 @@ export const copy = {
       layers: [
         {
           title: "Uafhængig reviewer på en anden model",
-          body: "Samme model fanger ikke systematisk sine egne blinde pletter. Revieweren kører på en anden model end den kodende, ser kun diffen og svarer APPROVE eller REJECT med begrundelse. Den får ikke forfatterens ræsonnement med, så den kan ikke arve det.",
+          body: "Samme model fanger ikke systematisk sine egne blinde pletter. Efter projektets egne checks og før commit læser en anden model end den kodende opgavebeskrivelse og diff read-only og svarer APPROVE eller REJECT med begrundelse.",
         },
         {
           title: "Dommeren står uden for rækkevidde",
@@ -288,15 +288,15 @@ export const copy = {
         },
         {
           title: "Hver runde står i loggen",
-          body: "Hver runde logges med rundenummer, model, verdict og disposition. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
+          body: "Hver runde logges med rundenummer, model, verdict og disposition. Ved REJECT går indvendingerne ordret tilbage til den, der skrev koden, der laves en retro, og når det er muligt automatiseres en regressionstest, så samme fejl fanges igen. Merge er ejerens beslutning, og loggen gør det muligt at se hvem der afgjorde hvad.",
         },
         {
-          title: "Bevis før dom",
-          body: "Test, typecheck og build kører som gate før noget committes. En REJECT er ikke en mening: den skal pege på en kommando hvis output ændrer sig efter rettelsen.",
+          title: "Bevis før dom og PR-gate",
+          body: "Projektets egne checks kører som gate før noget committes. En REJECT kan være en vurdering eller pege på en kommando, hvis output ændrer sig efter rettelsen. Når et commit er push'et, tager PR-gaten det i et rent worktree, kører npm ci på dette projekt, kører checks igen og kræver grøn CI. Den friske installation fra lockfilen fanger forældede afhængigheder i node_modules. En særskilt reviewer-model kører to gange på det samme bevis, og begge kørsler skal svare APPROVE. Det er samme model to gange, ikke to forskellige dommere.",
         },
         {
-          title: "Parallelle batches, seriel merge",
-          body: "To til tre issues kører ad gangen, hver i sin egen isolerede worktree fra base branch med egen gate. Hvert issue har sin egen uafhængige reviewer på en anden model end koderen, og merge er ejerens beslutning og sker serielt. Hver spec skal have en sektion der hedder Scope, og overlappende filstier afbryder hele batchen. Primær-checkouten skal være ren, fordi den er integrationspunktet. Målt 12. december 2026 over 227 kørsler er coderens median 144 s, p90 540 s, og hele regningen var $0,69, så vægur, ikke penge, er begrænsningen.",
+          title: "Én opgave ad gangen, seriel merge",
+          body: "Som standard tager jeg én opgave ad gangen. Parallelle spor vælger jeg kun eksplicit, med adskilte filer i hver sin isolerede git-worktree, én opgave pr. gren, og review og merge sker serielt. Hver spec skal have en sektion der hedder Scope. Historisk, målt 12. december 2026 over 227 kørsler: coderens median er 144 s, p90 540 s, og samlet pris var $0,69.",
         },
       ],
       numbersTitle: "Skalaen, målt",
@@ -531,7 +531,7 @@ export const copy = {
         linkHref: "/case/pipeline",
         linkText: "casen om pipelinen",
         after:
-          " beskriver værktøjerne, målingerne og credit bag den. En orkestrator driver flowet fra issue til deploy, en kodende model skriver koden, og en uafhængig reviewer på en anden model læser diffen; merge er ejerens beslutning. Jeg kører to adskilte profiler, en til udvikling og en til privat, så kontekst og rutiner ikke blander sig, og jeg har bygget denne portfolio med metoden.",
+          " beskriver værktøjerne, målingerne og værktøjernes baggrund. Jeg kører to adskilte profiler, en til udvikling og en til privat, så kontekst og rutiner ikke blander sig, og jeg har bygget denne portfolio med metoden.",
       },
       steps: [
         {
@@ -545,40 +545,40 @@ export const copy = {
           label: "#2 Planlæg",
           title: "Specifikation før kode",
           paragraph:
-            "Alt arbejde starter som et issue med specifikation og acceptkriterier før kode. Kravene og gaten skrives ned, før nogen skriver kode, og resultatet kan bagefter holdes op mod det, issuet krævede — i stedet for at prøve det og se, om det føles rigtigt.",
+            "Alt arbejde starter som et issue med specifikation og acceptkriterier før kode. Jeg sætter rammerne; orkestratoren specificerer og skriver acceptkriterierne, før nogen skriver kode. Bagefter holdes resultatet op mod det, issuet krævede, i stedet for at prøve sig frem.",
           pills: ["GitHub issues", "specifikation og acceptkriterier", "gate før kode"],
         },
         {
           label: "#3 Deleger",
-          title: "Parallelle moduler, seriel merge",
+          title: "Én opgave ad gangen, seriel merge",
           paragraph:
-            "Jeg lader aldrig orkestratoren skrive kode selv. Den læser issuet og delegerer til en kodende model. Uafhængige moduler kører parallelt i isolerede git-worktrees, én opgave pr. gren, og merge sker serielt gennem gaten — så hovedcheckouten forbliver urørt, mens arbejdet står på.",
-          pills: ["kodende model", "parallel udførelse", "seriel merge"],
+            "Jeg lader aldrig orkestratoren skrive kode selv. Den specificerer og delegerer til en kodende model, som skriver koden. Som standard tager jeg én opgave ad gangen. Parallelle spor vælger jeg kun eksplicit, når filerne er adskilte og hver har sin egen worktree. Review og merge sker serielt.",
+          pills: ["kodende model", "én opgave ad gangen", "seriel merge"],
         },
         {
           label: "#4 Verificer",
           title: "Gate og uafhængigt review",
           paragraph:
-            "Efter hver opgave kører den deterministiske kvalitetsgate: build, lint, typecheck og tests, hvor projektet har dem. Derudover kører et uafhængigt review af diffen før merge (APPROVE/REJECT): revieweren er en anden model end den, der skrev koden, ser kun diffen og kan ikke arve forfatterens ræsonnement. Kun ændringer, der består hele kæden, bliver committet — og merge er ejerens beslutning. Ingen undtagelser.",
-          pills: ["build", "lint", "typecheck", "tests"],
+            "Efter hver opgave kører projektets egne checks som deterministisk gate: build, lint, typecheck og tests, hvor projektet har dem. Derefter læser en anden model opgavebeskrivelse og diff read-only før commit og svarer APPROVE eller REJECT. Ændringer, der består hele kæden, bliver committet, og merge er ejerens beslutning.",
+          pills: ["projektets checks", "read-only review", "APPROVE/REJECT", "før commit"],
         },
         {
           label: "#5 Lever",
           title: "Fra issue til produktion",
           paragraph:
-            "Fra issue til produktion uden manuelle greb: læs, specifikation, delegering, gate, review og commit kører i ét flow, og mergen venter bevidst på gaten og det uafhængige review. Når PR'en er merged, deployer Vercel automatisk. Jeg tjekker resultatet på det, serveren faktisk udleverer — ikke på et grønt build. Min rolle er at bestemme og godkende.",
-          pills: ["GitHub issues", "conventional commits", "auto-deploy"],
+            "Når gaten og den anden models review er bestået, godkender jeg merge, og siden går live. Jeg tjekker den live side efter deploy, for eksempel at LinkedIn-linket i footeren fører til min profil på både dansk og engelsk.",
+          pills: ["GitHub issues", "conventional commits", "tjek efter deploy"],
         },
       ],
       selfNote: {
         label: "Hvad der stadig er mit",
-        body: "Jeg vælger trade-offs, læser hver diff og bestemmer om den er god nok. Den kodende model foreslår, jeg afviser. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den. En anden model læser diffen read-only og svarer APPROVE eller REJECT, og bliver den afvist, går indvendingerne ordret tilbage til den, der skrev koden. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den — og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
+        body: "Jeg vælger trade-offs og bestemmer, hvad der er godt nok. Den vigtigste regel har jeg selv sat: den model, der skriver koden, må aldrig bedømme den; en anden model læser diffen read-only og svarer APPROVE eller REJECT. Reglen findes, fordi den, der har skrevet fejlen, er den dårligste til at se den, og fordi et grønt build ikke er det samme som rigtig kode. Det er en beslutning om tillid, ikke om teknik.",
       },
       stats: [
         { value: "Flow", label: "fra issue til deploy" },
         { value: "Kode", label: "skrevet af en kodende model" },
-        { value: "Review", label: "en anden model læser diffen" },
-        { value: "Gate", label: "build, lint, typecheck og tests" },
+        { value: "Review", label: "en anden model læser opgave og diff" },
+        { value: "Gate", label: "projektets egne checks" },
       ],
     },
     experience: {
@@ -875,7 +875,7 @@ export const copy = {
     casePipeline: {
       kicker: "Case — The build pipeline",
       title: "A pipeline that can show its work",
-      lead: "This is how I write production code with a coding agent: three fixed roles, a deterministic gate, and every round in the log. The numbers on this page are measured, not estimated.",
+      lead: "This is how I write production code with a coding agent: I set the constraints and authorize the merge, the orchestrator specifies and delegates, the coding model writes the code, and a different model reviews it. The numbers on this page are measured, not estimated.",
       back: "Back to projects",
       problemTitle: "The starting point",
       problem:
@@ -884,7 +884,7 @@ export const copy = {
       layers: [
         {
           title: "An independent reviewer on a different model",
-          body: "The same model does not systematically catch its own blind spots. The reviewer runs on a different model than the coder, sees only the diff, and answers APPROVE or REJECT with a reason. It never gets the author's reasoning, so it cannot inherit it.",
+          body: "The same model does not systematically catch its own blind spots. After the project's own checks and before commit, a different model than the coder reads the brief and diff read-only and answers APPROVE or REJECT with a reason.",
         },
         {
           title: "The judge sits out of reach",
@@ -892,15 +892,15 @@ export const copy = {
         },
         {
           title: "Every round is in the log",
-          body: "Every round is logged with a round number, model, verdict and disposition. Merge is the owner's decision, and the log makes it possible to see who decided what.",
+          body: "Every round is logged with a round number, model, verdict and disposition. On REJECT, the objections go back verbatim to whoever wrote the code, a retro follows, and where possible a regression check is automated so the same error is caught again. Merge is the owner's decision, and the log makes it possible to see who decided what.",
         },
         {
-          title: "Proof before verdict",
-          body: "Tests, typecheck and build run as a gate before anything is committed. A REJECT is not an opinion: it has to point at a command whose output changes after the fix.",
+          title: "Proof before verdict and a PR gate",
+          body: "The project's own checks run as a gate before anything is committed. A REJECT can be a judgment call or point to a command whose output changes after the fix. Once a commit is pushed, the PR gate takes it in a clean worktree, runs npm ci on this project, reruns the checks and requires green CI. The fresh install from the lockfile catches stale dependencies in node_modules. A separate reviewer model runs twice on the same evidence, and both runs must answer APPROVE. It is the same model twice, not two different judges.",
         },
         {
-          title: "Parallel batches, serial merge",
-          body: "Two to three issues run at once, each in its own isolated worktree off the base branch with its own gate. Each issue gets its own independent reviewer on a different model than the coder, and merge is the owner's decision and happens serially. Every spec must have a section called Scope, and overlapping file paths abort the whole batch. The primary checkout must be clean, because it is the integration point. Measured 12 December 2026 across 227 runs, the coder's median is 144 s, p90 540 s, and the whole bill was $0.69, so wall-clock, not money, is the constraint.",
+          title: "One task at a time, serial merge",
+          body: "By default I take one task at a time. I only choose parallel tracks explicitly, with disjoint files in separate isolated git worktrees, one task per branch, and review and merge happen serially. Every spec must have a section called Scope. Historical, measured 12 December 2026 across 227 runs: the coder's median is 144 s, p90 540 s, and the total bill was $0.69.",
         },
       ],
       numbersTitle: "The scale, measured",
@@ -1135,7 +1135,7 @@ export const copy = {
         linkHref: "/en/case/pipeline",
         linkText: "the pipeline case",
         after:
-          " describes the tools, measurements and credit behind it. An orchestrator drives from issue to deploy, a coding model writes the code, and an independent reviewer on a different model reads the diff; merge is the owner's decision. I run two profiles, one for development and one for personal use, so context and routines do not bleed, and I built this portfolio with the method.",
+          " describes the tools, measurements and tooling background. I run two profiles, development and personal, so context and routines stay separate, and I built this portfolio with the method.",
       },
       steps: [
         {
@@ -1149,40 +1149,40 @@ export const copy = {
           label: "#2 Plan",
           title: "Specification before code",
           paragraph:
-            "Every piece of work starts as an issue with specification and acceptance criteria before code. The requirements and the gate are written down before anyone writes code, and the result can afterwards be held up against what the issue demanded — instead of trying it and seeing whether it feels right.",
+            "Every piece of work starts as an issue with specification and acceptance criteria before code. I set the constraints; the orchestrator specifies and writes the acceptance criteria before anyone writes code. Afterwards the result is held up against what the issue demanded, not tested by feel.",
           pills: ["GitHub issues", "specification and acceptance criteria", "gate before code"],
         },
         {
           label: "#3 Delegate",
-          title: "Parallel modules, serial merge",
+          title: "One task at a time, serial merge",
           paragraph:
-            "I never let the orchestrator write code itself. It reads the issue and delegates to a coding model. Independent modules run in parallel in isolated git worktrees, one task per branch, and merge happens serially through the gate — so the main checkout stays untouched while the work stands.",
-          pills: ["coding model", "parallel execution", "serial merge"],
+            "I never let the orchestrator write code itself. It specifies and delegates to a coding model, which writes the code. By default I take one task at a time. I only choose parallel tracks explicitly, with disjoint files and a separate worktree each. Review and merge happen serially.",
+          pills: ["coding model", "one task at a time", "serial merge"],
         },
         {
           label: "#4 Verify",
           title: "Gate and independent review",
           paragraph:
-            "After every task the deterministic quality gate runs: build, lint, typecheck and tests, where the project has them. On top of that, an independent review of the diff before merge (APPROVE/REJECT) runs: the reviewer is a different model than the one that wrote the code, sees only the diff and cannot inherit the author's reasoning. Only changes that pass the whole chain get committed — and merge is the owner's decision. No exceptions.",
-          pills: ["build", "lint", "typecheck", "tests"],
+            "After each task the project's checks run as a deterministic gate: build, lint, typecheck and tests, where the project has them. Then a different model reads the brief and diff read-only before commit and answers APPROVE or REJECT. Changes that pass are committed, and merge is the owner's decision.",
+          pills: ["project checks", "read-only review", "APPROVE/REJECT", "before commit"],
         },
         {
           label: "#5 Ship",
           title: "From issue to production",
           paragraph:
-            "From issue to production without manual steps: read, specification, delegation, gate, review and commit run as one flow, and the merge deliberately waits for the gate and the independent review. Once merged, Vercel deploys automatically. I check the result against what the server actually serves — not on a green build. My role is to decide and approve.",
-          pills: ["GitHub issues", "conventional commits", "auto-deploy"],
+            "Once the gate and the review by the other model pass, I authorize the merge, and the site goes live. I check the live site after deploy, for example that the LinkedIn link in the footer lands on my profile in both Danish and English.",
+          pills: ["GitHub issues", "conventional commits", "check after deploy"],
         },
       ],
       selfNote: {
         label: "What stays mine",
-        body: "I choose the trade-offs, read every diff and decide whether it is good enough. The coding model proposes, I reject. The most important rule is one I set myself: the model that writes the code must never judge it. A different model reads the diff read-only and answers APPROVE or REJECT, and on a reject the objections go back verbatim to whoever wrote the code. The rule exists because the author of a mistake is the worst person to spot it — and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
+        body: "I choose the trade-offs and decide what is good enough. The most important rule is one I set myself: the model that writes the code must never judge it; a different model reads the diff read-only and answers APPROVE or REJECT. The rule exists because the author of a mistake is the worst person to spot it, and because a green build is not the same as correct code. That is a decision about trust, not about technique.",
       },
       stats: [
         { value: "Flow", label: "from issue to deploy" },
         { value: "Code", label: "written by a coding model" },
-        { value: "Review", label: "a different model reads the diff" },
-        { value: "Gate", label: "build, lint, typecheck and tests" },
+        { value: "Review", label: "a different model reads brief and diff" },
+        { value: "Gate", label: "the project's own checks" },
       ],
     },
     experience: {
