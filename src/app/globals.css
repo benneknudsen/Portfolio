@@ -1146,6 +1146,25 @@ html, body {
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
+/* Inline links in the personal lead. Underlined at rest so they read as links
+   without extra UI; state swaps are instant (convention #2 — no colour
+   transitions). The ↗ is decorative (aria-hidden) and inherits the link. */
+.about-lead a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-lead a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+.about-lead a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
 /* Issue #31 — compact badge row under the lead. Mirrors the method-step pill
    styling (tokens only); no background/color transitions (#2) and
    white-space: nowrap (#4) on each badge. */
