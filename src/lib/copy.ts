@@ -597,7 +597,13 @@ export const copy = {
     },
     about: {
       kicker: "04 — Om mig",
-      lead: "Når jeg ikke bygger digitale løsninger, spiller jeg helst spil, der gør livet lidt sværere, end det behøver at være — Dark Souls, Elden Ring, Sekiro og senest Silksong er alle klaret. Ellers følger jeg fodbold, logger film på Letterboxd og ser stadig Manchester United, efterhånden mest af ren stædighed.",
+      lead: [
+        "Når jeg ikke bygger digitale løsninger, spiller jeg helst spil, der gør livet lidt sværere, end det behøver at være — Dark Souls, Elden Ring, Sekiro og senest Silksong er alle klaret. Ellers følger jeg fodbold og ser stadig Manchester United, efterhånden mest af ren stædighed. Jeg holder styr på mine film på ",
+        { label: "Letterboxd", href: "https://letterboxd.com/benneknudsen/" },
+        " og mine spil på ",
+        { label: "Backloggd", href: "https://backloggd.com/u/benneknudsen/" },
+        ".",
+      ],
       badges: [],
     },
     footer: {
@@ -1195,7 +1201,13 @@ export const copy = {
     },
     about: {
       kicker: "04 — About",
-      lead: "When I'm not building digital solutions, I play games that make life harder than it needs to be — Dark Souls, Elden Ring, Sekiro and, most recently, Silksong are all done. Otherwise I follow football, log films on Letterboxd and still watch Manchester United, these days mostly out of stubbornness.",
+      lead: [
+        "When I'm not building digital solutions, I play games that make life harder than it needs to be — Dark Souls, Elden Ring, Sekiro and, most recently, Silksong are all done. Otherwise I follow football and still watch Manchester United, these days mostly out of stubbornness. I track my films on ",
+        { label: "Letterboxd", href: "https://letterboxd.com/benneknudsen/" },
+        " and my games on ",
+        { label: "Backloggd", href: "https://backloggd.com/u/benneknudsen/" },
+        ".",
+      ],
       badges: [],
     },
     footer: {

@@ -22,7 +22,23 @@ export function About() {
       <Reveal className="about-head">
         <span className="kicker">{a.kicker}</span>
         <TokenReveal as="h2" className="about-h2" tokens={aboutH2[lang]} />
-        <p className="about-lead">{a.lead}</p>
+        <p className="about-lead">
+          {a.lead.map((part) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <a
+                key={part.href}
+                href={part.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {part.label}{" "}
+                <span aria-hidden="true">{"↗\uFE0E"}</span>
+              </a>
+            ),
+          )}
+        </p>
         {a.badges.length > 0 && (
           <ul className="about-badges">
             {a.badges.map((badge) => (
